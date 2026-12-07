@@ -21,7 +21,7 @@ def read_build_version() -> str:
         m = re.search(r'^VERSION\s*=\s*"([^"]+)"', bp.read_text(encoding="utf-8"), re.M)
         if m:
             return m.group(1)
-    return "v0.0"
+    return "v3.30"
 
 VERSION = read_build_version()
 OUT_ZIP = OUT_DIR / f"community_platform_template_{date.today().isoformat()}_{VERSION}.zip"
@@ -46,6 +46,8 @@ EXCLUDE_FILES = {
     ".env.local",
     ".env.production",
     "debug.log",
+    "00 welcome-newmarket new chat starter.txt",
+    "00 new chat copy paste to start.txt",
 }
 
 TEXT_EXTS = {
@@ -54,17 +56,11 @@ TEXT_EXTS = {
 }
 
 FORBIDDEN_TOKENS = [
-    "YOUR_SUPABASE_PROJECT_REF",
-    "YOUR_SUPABASE_PROJECT_REF",
-    "YOUR_SUPABASE_ANON_KEY",
-    "admin@yourdomain.ca",
-    "co-admin@yourdomain.ca",
-    "editor@yourdomain.ca",
-    "GTM-XXXXXXX",
-    "G-XXXXXXX",
-    "YOUR_CLARITY_ID",
-    "yourdomain.ca",
-    "yourdomain.ca",
+    "kuvsdqvljswwafoprtct",
+    "welcomenewmarket.ca",
+    "contact@welcomenewmarket.ca",
+    "contactwelnew",
+    "GTM-N95G5Q2Z",
 ]
 
 SUPABASE_JWT_RE = re.compile(r"eyJ[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,}")
@@ -93,17 +89,21 @@ def sanitize_text(rel: str, text: str) -> str:
     # 1. Replace Supabase project ref & JWT/publishable anon keys
     text = text.replace("YOUR_SUPABASE_PROJECT_REF", "YOUR_SUPABASE_PROJECT_REF")
     text = text.replace("YOUR_SUPABASE_PROJECT_REF", "YOUR_SUPABASE_PROJECT_REF")
+    text = text.replace("kuvsdqvljswwafoprtct", "YOUR_SUPABASE_PROJECT_REF")
     text = text.replace("YOUR_SUPABASE_ANON_KEY", "YOUR_SUPABASE_ANON_KEY")
     text = SUPABASE_JWT_RE.sub("YOUR_SUPABASE_ANON_KEY", text)
 
     # 2. Replace personal emails & GitHub org
     text = text.replace("admin@yourdomain.ca", "admin@yourdomain.ca")
+    text = text.replace("contact@welcomenewmarket.ca", "admin@yourdomain.ca")
     text = text.replace("co-admin@yourdomain.ca", "co-admin@yourdomain.ca")
     text = text.replace("editor@yourdomain.ca", "editor@yourdomain.ca")
     text = text.replace("your-github-org", "your-github-org")
+    text = text.replace("contactwelnew", "your-github-org")
 
     # 3. Replace analytics IDs
     text = text.replace("GTM-XXXXXXX", "GTM-XXXXXXX")
+    text = text.replace("GTM-N95G5Q2Z", "GTM-XXXXXXX")
     text = text.replace("G-XXXXXXX", "G-XXXXXXX")
     text = text.replace("YOUR_CLARITY_ID", "YOUR_CLARITY_ID")
 
@@ -112,6 +112,10 @@ def sanitize_text(rel: str, text: str) -> str:
     text = STRIPE_PORTAL_RE.sub("https://billing.stripe.com/p/login/YOUR_PORTAL_LINK", text)
 
     # 5. Replace site domain & brand names
+    text = text.replace("welcomenewmarket.ca", "yourdomain.ca")
+    text = text.replace("WelcomeNewmarket.ca", "yourdomain.ca")
+    text = text.replace("Welcome Newmarket", "Your Community")
+    text = text.replace("WelcomeNewmarket", "YourCommunity")
     text = text.replace("yourdomain.ca", "yourdomain.ca")
     text = text.replace("yourdomain.ca", "yourdomain.ca")
     text = text.replace("Your Community", "Your Community")
