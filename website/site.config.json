@@ -1,0 +1,51 @@
+{
+  "siteName": "Welcome Newmarket",
+  "domain": "welcomenewmarket.ca",
+  "municipality": "Newmarket",
+  "region": "Ontario, Canada",
+  "contactEmail": "contact@welcomenewmarket.ca",
+  "ga4Id": "",
+  "geo": {
+    "lat": 44.0592,
+    "lng": -79.4613,
+    "radiusMeters": 12000
+  },
+  "communities": [
+    "Armitage",
+    "Bristol-London",
+    "Central Newmarket",
+    "College Manor",
+    "Downtown / Main Street",
+    "Glenway Estates",
+    "Gorham",
+    "Huron Heights",
+    "Stonehaven-Wyndham",
+    "Summerhill",
+    "Woodland Hill"
+  ],
+  "outOfAreaTowns": [
+    "aurora",
+    "east gwillimbury",
+    "holland landing",
+    "sharon",
+    "bradford",
+    "king city",
+    "stouffville",
+    "richmond hill",
+    "georgina"
+  ],
+  "sweepPlazas": [
+    "17600 Yonge St, Newmarket",
+    "Main St S, Newmarket",
+    "16655 Yonge St, Newmarket",
+    "1111 Davis Dr, Newmarket",
+    "17725 Yonge St, Newmarket",
+    "Leslie St & Davis Dr, Newmarket"
+  ],
+  "brand": {
+    "logoSvg": "/welcomegeorgina-TRANS350x70-1.svg",
+    "watermarkPng": "/wg-watermark.png",
+    "placeholderPng": "/welcome-georgina-logo.png",
+    "ogImageJpg": "/default-welcome-georgina-og.jpg"
+  }
+}

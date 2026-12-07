@@ -1,0 +1,65 @@
+York Region Lights 
+
+https://dash.cloudflare.com/f2a348ab41eab8614bfe0af537078fe0/turnstile
+
+Here is **York Region Lights 2026** broken down into **6 manageable bites** (from [WELCOME_COMMUNITY_MAPS_PROJECT.md](file:///C:/Users/robel/WebProjects/welcomegeorgina-redesign/docs/projects/WELCOME_COMMUNITY_MAPS_PROJECT.md)), where each bite is a self-contained deliverable with a clear check before moving to the next:
+
+---
+
+### Bite 0 — Quick Audit & Decisions *(~30 min, read-only)*
+- **What we do:**
+  - Audit Supabase storage/DB/egress headroom on both projects (`YOUR_SUPABASE_PROJECT_REF` for Georgina + shared `community_maps` schema; `YOUR_SUPABASE_PROJECT_REF` for EG).
+  - Confirm Turnstile site/secret keys, geocoding/tile provider config (OSM/Nominatim-compliant), and reusable `map_types` config (`christmas-lights` now, `garage-sales` later).
+  - Check existing Leaflet setup (`vendor-leaflet` chunk already exists in `site-src/vite.config.js`!) and `website/api/` patterns.
+- **Output:** Short `IMPLEMENTATION_PLAN.md` + any owner decisions needed before writing code.
+
+---
+
+### Bite 1 — Database Schema, RLS & Private Photo Bucket *(Migration + Tests)*
+- **What we do:**
+  - Create additive `community_maps` schema in Georgina Supabase (`map_types`, `seasons`, `communities`, `locations`, `submissions`, `consents`, `displays`, `photos`, `blocked_addresses`, `moderation_log`, `rate_limits`).
+  - Strict RLS & grants: `anon` can only read approved, in-season, consented public projections (never pending addresses, homeowner emails, or raw GPS).
+  - Private `maps-pending-photos` storage bucket (signed URLs for staff review only) + public WebP/EXIF-stripped asset path.
+- **Done when:** RLS/privacy tests pass (anonymous users cannot read pending/unconsented data).
+
+---
+
+### Bite 2 — Submission, Email/Turnstile Verification & Takedown Flow
+- **What we do:**
+  - Public submission page/form: Homeowner vs. Community/Street nomination, address/pin picker, municipality check, photo upload (max 3, 5 MB), viewing hours, email verification + Turnstile, and homeowner consent opt-in.
+  - Instant homeowner removal/report endpoint (fails closed, adds to `blocked_addresses` suppression list).
+- **Done when:** A submission enters `pending_review`, neighbour nominations hide exact residential addresses without homeowner consent, and takedown hides a listing immediately.
+
+---
+
+### Bite 3 — Staff Moderation Queue + Public Map & List MVP (`/christmas-lights/`)
+- **What we do:**
+  - Staff moderation tab/page (`/staff/maps.html` or inside `/staff/admin-approvals.html`): preview pending photos, verify pin vs. address, approve/edit/reject/suppress.
+  - Shared React/Leaflet Map + accessible List View (`/christmas-lights/`) mounted in both `yourdomain.ca` and `yourdomain.ca` (filtered by default municipality, toggleable to all-region), with directions link, share, and favourites.
+- **Done when:** End-to-end **Submit → Moderate → Appear on both branded maps → Takedown** works on mobile and desktop.
+
+---
+
+### Bite 4 — Static SEO Hubs, Neighbourhood Clustering & Confirmations
+- **What we do:**
+  - Static HTML/GeoJSON snapshot publisher (Georgina & EG hubs + `/christmas-lights/keswick/`, `/sutton/`, `/holland-landing/`, `/mount-albert/`, etc., sitemap entries, JSON-LD).
+  - DBSCAN/street clustering (`3–5 festive street`, `6–10 hotspot`, `11–20 neighbourhood`, `21+ destination`) + *"Still decorated / Not decorated / Wrong location"* community confirmations + 14-day stale badge.
+- **Done when:** Hubs render cleanly without JS, sitemaps validate, and cluster counts exclude unapproved/removed homes.
+
+---
+
+### Bite 5 — Curated Driving Tours, Voting & Sponsors
+- **What we do:**
+  - 30/60/90/120-min driving tour planner (ordered stops, external Google/Apple Maps waypoint export, safety disclaimers).
+  - Category voting (1 per verified identity/season) + sponsor placements (Presenting \$500, Community \$150, Award \$100, Business Stop \$75, Marker \$50) + optional Facebook autoposter hook.
+- **Done when:** Tours export cleanly, duplicate votes are blocked, and sponsors are clearly labeled.
+
+---
+
+### Bite 6 — Garage Sales & Seasonal Reuse Config *(Post-Holidays)*
+- **What we do:**
+  - Add `garage-sales` (and `halloween` / `farm-stands`) entries to `map_types` + `seasons` with date/hour filters—reusing the exact same map, submission, moderation, and SEO engine.
+
+---
+
+**Ready to start Bite 0 (the 30-min audit & implementation plan)?** Say the word and I'll inspect both repos' existing Leaflet/Turnstile/storage setup and deliver Bite 0's plan.

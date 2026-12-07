@@ -1,0 +1,1590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Business &amp; Click Stats Portal &bull; Your Community</title>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="stylesheet" href="/news/assets/styles.css?v=73.1">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
+    <script src="/shared/config.js?v=73.1"></script>
+    <script src="/shared/unified-form.js?v=74.0"></script>
+    <style>
+        body { background: #f8fafc; margin: 0; }
+        .biz-wrap { max-width: 1180px; margin: 0 auto; padding: 24px 16px 60px; }
+        .biz-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+        .biz-top img { max-width: 200px; height: auto; }
+        .biz-card { background: #fff; border: 1px solid var(--border, #e2e8f0); border-radius: 16px; padding: 22px 20px; margin-bottom: 18px; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04); }
+        .biz-login { max-width: 440px; margin: 30px auto; }
+        .biz-range { display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap; }
+        .biz-range label { font-size: 13px; font-weight: 700; display: flex; flex-direction: column; gap: 4px; }
+        .biz-tiles { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); }
+        .biz-tile { border: 1px solid var(--border, #e2e8f0); border-radius: 14px; padding: 16px; background: #fff; }
+        .biz-tile .n { font-size: 32px; font-weight: 900; color: #00008b; line-height: 1.1; }
+        .biz-tile .l { font-size: 13px; font-weight: 700; color: #475569; margin-top: 4px; }
+        .biz-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+        .biz-table th, .biz-table td { text-align: left; padding: 10px 10px; border-bottom: 1px solid #f1f5f9; vertical-align: top; }
+        .biz-table th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: #475569; }
+        .sort-th { cursor: pointer; user-select: none; white-space: nowrap; }
+        .sort-th:hover { background: #f1f5f9; color: #0f172a; }
+        .sort-ind { font-size: 11px; margin-left: 4px; color: #0284c7; }
+        .biz-scroll { overflow-x: auto; }
+        .muted { color: #64748b; font-size: 14px; }
+        .role-pill { display: inline-flex; align-items: center; padding: 4px 12px; border-radius: 9999px; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; }
+        .role-admin { background: #dbeafe; color: #1e3a8a; border: 1px solid #93c5fd; }
+        .role-merchant { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+        .seg-switch { display: inline-flex; background: #e2e8f0; border-radius: 9999px; padding: 4px; gap: 4px; }
+        .seg-switch button { border: 0; background: transparent; padding: 8px 18px; border-radius: 9999px; font-weight: 800; font-size: 14px; color: #334155; cursor: pointer; min-height: 40px; transition: all 0.15s ease; }
+        .seg-switch button[aria-selected="true"] { background: #00008b; color: #ffffff; box-shadow: 0 2px 5px rgba(0, 0, 139, 0.25); }
+        .seg-switch.sm button { padding: 6px 14px; font-size: 13px; min-height: 36px; }
+        .chart-legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; font-weight: 700; color: #334155; margin-bottom: 12px; }
+        .chart-legend span { display: inline-flex; align-items: center; gap: 6px; }
+        .swatch { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+        .chart-svg-wrap { width: 100%; overflow-x: auto; }
+        .cat-bar-row { display: grid; grid-template-columns: 200px 1fr 70px; gap: 12px; align-items: center; margin-bottom: 12px; }
+        .cat-bar-track { height: 22px; background: #f1f5f9; border-radius: 9999px; overflow: hidden; }
+        .cat-bar-fill { height: 100%; border-radius: 9999px; transition: width 0.25s ease; }
+        @media (max-width: 640px) {
+            .cat-bar-row { grid-template-columns: 1fr; gap: 4px; }
+        }
+        .print-only { display: none; }
+        html, body { max-width: 100%; overflow-x: hidden; }
+        @supports (overflow: clip) { html, body { overflow-x: clip; } }
+        @media print {
+            .print-only { display: block !important; margin-bottom: 14px; border-bottom: 2px solid #00008b; padding-bottom: 8px; }
+            .no-print { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <div class="site-announcement-bar no-print">
+        <div class="wg-ticker"><span class="wg-ticker-track">
+            Announcing the SOFT LAUNCH of YourCommunity.ca. You are invited to create an account and publish your events, dining offers and local business sales, but be aware that during this time some features may change, be added or deleted. Please use the Bug Report to let us know of any errors or improvements you would like to see.
+        </span></div>
+    </div>
+
+    <header class="site-header no-print">
+        <div class="site-header-inner">
+            <div class="site-header-brand">
+                <a href="/">
+                    <img src="/welcomegeorgina-logo-header.png" alt="Your Community" class="site-header-logo" onerror="this.onerror=null; this.src='/welcomegeorgina-logo-header.png';">
+                </a>
+            </div>
+
+            <nav class="site-header-nav" id="business-nav-links">
+                <div class="drawer-header-mobile">
+                    <a href="/">
+                        <img src="/welcomegeorgina-logo-header.png" alt="Your Community" style="height: 32px; width: auto;" onerror="this.onerror=null; this.src='/welcomegeorgina-logo-header.png';">
+                    </a>
+                    <button type="button" class="drawer-close-btn" onclick="toggleNavDrawer(false)" aria-label="Close menu">&times;</button>
+                </div>
+                <a href="/events" class="nav-link" onclick="toggleNavDrawer(false)">Events</a>
+                <a href="/dining" class="nav-link" onclick="toggleNavDrawer(false)">Dining</a>
+                <a href="/sales" class="nav-link" onclick="toggleNavDrawer(false)">Sales</a>
+                <a href="/directory" class="nav-link" onclick="toggleNavDrawer(false)">Businesses</a>
+                <a href="/weather" class="nav-link" onclick="toggleNavDrawer(false)">&#9728;&#65039; Weather</a>
+                <a href="/hamper/" class="nav-link" onclick="toggleNavDrawer(false)">Hamper</a>
+                <a href="/news/newsroom.html" class="nav-link" onclick="toggleNavDrawer(false)">News</a>
+                <div class="site-header-auth">
+                    <a href="/login" class="nav-login-btn" id="nav-login-btn" onclick="toggleNavDrawer(false)">Login</a>
+                    <span id="user-badge" style="display: none; padding: 6px 14px; border-radius: 9999px; background: #eff6ff; color: #1e3a8a; font-size: 12px; font-weight: 800; border: 1px solid #bfdbfe;"></span>
+                    <button type="button" id="btn-logout" style="display: none; padding: 7px 18px; border-radius: 8px; background: #e11d48; color: #ffffff; font-size: 12px; font-weight: 800; border: none; cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,0.1);" onclick="toggleNavDrawer(false)">Log Out</button>
+                </div>
+            </nav>
+
+            <button type="button" class="mobile-nav-toggle-btn" id="btn-mobile-nav" onclick="toggleNavDrawer()" aria-label="Toggle Menu">
+                &#9776;
+            </button>
+        </div>
+    </header>
+    <div id="nav-backdrop" class="nav-backdrop no-print" onclick="toggleNavDrawer(false)"></div>
+
+<div class="biz-wrap">
+    <div class="biz-top no-print" style="justify-content: flex-end;">
+        <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+            <span id="role-badge" class="role-pill" style="display: none;"></span>
+            <a id="staff-clicks-link" href="/staff/clicks.html" class="btn btn-secondary btn-sm" style="display: none; text-decoration: none;">All Click Reports</a>
+        </div>
+    </div>
+    <div id="page-alert" role="status" style="display: none;"></div>
+
+    <!-- Sign in -->
+    <section id="login-view" class="biz-card biz-login" style="display: none;">
+        <h1 style="font-size: 24px; margin: 0 0 8px 0;">Business &amp; Admin Stats Sign In</h1>
+        <p class="muted" style="margin: 0 0 18px 0;">See how your business page, listings, and searches are performing. Sign in with your Your Community business or staff account.</p>
+        <form id="login-form">
+            <div class="form-group">
+                <label for="login-email">Email</label>
+                <input type="email" id="login-email" class="form-control" autocomplete="username" required>
+            </div>
+            <div class="form-group">
+                <label for="login-password">Password</label>
+                <input type="password" id="login-password" class="form-control" autocomplete="current-password" required>
+            </div>
+            <button type="submit" id="btn-login" class="btn btn-primary" style="width: 100%;">Sign in</button>
+        </form>
+        <div style="margin-top: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+            <button type="button" id="btn-forgot-pw" style="background: none; border: none; padding: 0; color: #00008b; font-weight: 700; font-size: 13px; text-decoration: underline; cursor: pointer;">Forgot password?</button>
+            <span class="muted" style="font-size: 13px;">Need an account? Email <a href="mailto:contact@yourdomain.ca">contact@yourdomain.ca</a>.</span>
+        </div>
+    </section>
+
+    <!-- Set password -->
+    <section id="setpw-view" class="biz-card biz-login" style="display: none;">
+        <h1 style="font-size: 24px; margin: 0 0 8px 0;">Choose your password</h1>
+        <p class="muted" style="margin: 0 0 18px 0;">You will use your email and this password to sign in to your business account.</p>
+        <form id="setpw-form">
+            <div class="form-group">
+                <label for="new-password">New password (at least 8 characters)</label>
+                <input type="password" id="new-password" class="form-control" autocomplete="new-password" minlength="8" required>
+            </div>
+            <div class="form-group">
+                <label for="new-password2">Type it again</label>
+                <input type="password" id="new-password2" class="form-control" autocomplete="new-password" minlength="8" required>
+            </div>
+            <button type="submit" id="btn-setpw" class="btn btn-primary" style="width: 100%;">Save password and continue</button>
+        </form>
+    </section>
+
+    <!-- Unified Report View -->
+    <section id="report-view" style="display: none;">
+        <div class="print-only">
+            <h1 id="print-title" style="margin:0; font-size:20px; color:#00008b;"></h1>
+            <div id="print-meta" style="font-size:13px; color:#475569; margin-top:4px;"></div>
+        </div>
+
+        <!-- Controls Header -->
+        <div class="biz-card">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 14px; margin-bottom: 14px;">
+                <div>
+                    <h1 id="biz-name" style="font-size: 26px; margin: 0 0 4px 0; color: #0f172a;"></h1>
+                    <p class="muted" style="margin: 0;">
+                        Clicks from Your Community by Toronto day &amp; month. Admin pages are excluded. Completed months are archived automatically at midnight on month-end.
+                    </p>
+                </div>
+                <div class="no-print" style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                    <!-- Primary Numbers vs Chart Toggle (mutually exclusive) -->
+                    <div class="seg-switch" role="tablist" aria-label="Display mode">
+                        <button type="button" id="mode-numbers" role="tab" aria-selected="true" aria-controls="panel-numbers">&#128290; Numbers</button>
+                        <button type="button" id="mode-chart" role="tab" aria-selected="false" aria-controls="panel-chart">&#128202; Chart</button>
+                    </div>
+                    <select id="biz-portal-actions-select" aria-label="Business portal actions" class="form-control" style="font-size:18px;min-height:48px;font-weight:700;min-width:250px;width:auto;" onchange="var v=this.value;this.value='';if(v==='edit'){document.getElementById('btn-request-update')?.click();}else if(v==='event'){window.location.href='/submission?tab=event';}else if(v==='dining'){window.location.href='/submission?tab=dining';}else if(v==='sale'){window.location.href='/submission?tab=sale';}else if(v==='hamper'){document.getElementById('btn-join-hamper')?.click();}else if(v==='submissions'){window.location.href='/my-submissions';}else if(v==='print'){document.getElementById('btn-print')?.click();}else if(v==='help'){var h=document.getElementById('biz-help-section');if(h){h.open=true;h.scrollIntoView({behavior:'smooth',block:'start'});}}">
+                        <option value="">&#9881;&#65039; Actions &amp; Tools&hellip;</option>
+                        <option value="edit">&#9999;&#65039; Edit Profile, Photos &amp; Menu</option>
+                        <option value="event">&#128248; Post Event</option>
+                        <option value="dining">&#127869;&#65039; Post Dining Special</option>
+                        <option value="sale">&#127991;&#65039; Post Sale / Deal</option>
+                        <option value="hamper">&#127873; Join Welcome Hamper</option>
+                        <option value="submissions">&#128203; Manage Submissions</option>
+                        <option value="print">&#128424; Print Report</option>
+                        <option value="help">&#10067; Help</option>
+                    </select>
+                    <button type="button" id="btn-request-update" class="btn btn-primary btn-sm" style="display:none;">&#9999;&#65039; Edit Profile, Photos &amp; Menu</button>
+                    <button type="button" id="btn-join-hamper" class="btn btn-secondary btn-sm" style="display:none;">&#127873; Join Welcome Hamper</button>
+                    <button type="button" id="btn-print" class="btn btn-secondary btn-sm" style="display:none;">&#128424; Print Report</button>
+                </div>
+            </div>
+
+            <!-- Weekly (Tue-Mon) & Monthly Email Report Subscription Toggles -->
+            <div id="email-pref-bar" class="no-print" style="margin-bottom: 14px; padding: 10px 14px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
+                <div>
+                    <strong style="font-size: 13px; color: #0f172a;">&#128236; Automated Email Performance Reports</strong>
+                    <span id="email-pref-hint" class="muted" style="font-size: 12px; display: block;">Turn weekly (Wednesday) or monthly (3rd) impression, view &amp; click summaries on or off (subject to account verification).</span>
+                </div>
+                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                    <button type="button" id="btn-toggle-weekly" class="btn btn-secondary btn-sm">Weekly Email (Tue&ndash;Mon): OFF</button>
+                    <button type="button" id="btn-toggle-monthly" class="btn btn-secondary btn-sm">Monthly Email: OFF</button>
+                </div>
+            </div>
+            <div id="ad-upsell-bar" class="no-print" style="display: none; margin-bottom: 14px; padding: 10px 14px; background: #fffbeb; border: 1px solid #fde68a; border-radius: 12px; font-size: 13px; color: #92400e;">
+                <strong>Want more local impressions?</strong> Quick Search &amp; Photo Gallery spots drive extra local visibility from $7/week &mdash; <a href="/advertise" style="color: #00008b; font-weight: 800; text-decoration: underline;">View Advertising Options &rarr;</a>
+            </div>
+
+            <!-- Admin-only Business Selector (hidden & ignored server-side for merchants) -->
+            <div id="admin-biz-bar" class="no-print" style="display: none; margin-bottom: 14px; padding: 12px 14px; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 12px;">
+                <label style="font-size: 13px; font-weight: 800; color: #1e3a8a; display: flex; flex-direction: column; gap: 6px; max-width: 440px;">
+                    Viewing stats for (Admin selector)
+                    <select id="admin-biz-select" class="form-control">
+                        <option value="">All Businesses (Site Overview)</option>
+                    </select>
+                </label>
+            </div>
+
+            <!-- Date Range & Archive Controls -->
+            <form id="range-form" class="biz-range no-print">
+                <label>From <input type="date" id="r-from" class="form-control" required></label>
+                <label>To <input type="date" id="r-to" class="form-control" required></label>
+                <button type="submit" class="btn btn-primary">Show</button>
+                <button type="button" class="btn btn-secondary btn-sm" data-days="7">7 days</button>
+                <button type="button" class="btn btn-secondary btn-sm" data-days="30">30 days</button>
+                <button type="button" class="btn btn-secondary btn-sm" data-days="90">90 days</button>
+                <button type="button" class="btn btn-secondary btn-sm" data-days="365">12 months</button>
+                <label style="margin-left: auto;">Monthly Archive
+                    <select id="r-archive" class="form-control" style="min-width: 190px;">
+                        <option value="">Live Date Range</option>
+                    </select>
+                </label>
+            </form>
+
+            <!-- Time Cadence (By Day vs By Month) & Search -->
+            <div class="no-print" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 14px; padding-top: 14px; border-top: 1px solid #f1f5f9;">
+                <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                    <span style="font-size: 13px; font-weight: 800; color: #475569;">Breakdown:</span>
+                    <div class="seg-switch sm" role="tablist" aria-label="Time breakdown">
+                        <button type="button" id="cadence-day" role="tab" aria-selected="true">By Day</button>
+                        <button type="button" id="cadence-month" role="tab" aria-selected="false">By Month</button>
+                    </div>
+                </div>
+                <input type="search" id="biz-filter" class="form-control" style="max-width: 280px;" placeholder="Search keywords, listings, URLs…">
+            </div>
+        </div>
+
+        <!-- ================================================================ -->
+        <!-- PANEL A: NUMBERS VIEW (shown ONLY when Numbers mode is active)   -->
+        <!-- ================================================================ -->
+        <div id="panel-numbers" role="tabpanel" aria-labelledby="mode-numbers">
+            <div class="biz-tiles" style="margin-bottom: 18px;">
+                <div class="biz-tile"><div class="n" id="t-total">0</div><div class="l">Total Clicks</div></div>
+                <div class="biz-tile"><div class="n" id="t-views">0</div><div class="l">Page Views</div></div>
+                <div class="biz-tile"><div class="n" id="t-gallery-imp">0</div><div class="l">Gallery Impressions</div></div>
+                <div class="biz-tile"><div class="n" id="t-gallery-clicks">0</div><div class="l">Gallery Clicks</div></div>
+                <div class="biz-tile"><div class="n" id="t-search">0</div><div class="l">Searches &amp; Search Results</div></div>
+                <div class="biz-tile"><div class="n" id="t-sponsored-imp">0</div><div class="l">Quick Search Impressions</div></div>
+                <div class="biz-tile"><div class="n" id="t-sponsored-ctr">0.0%</div><div class="l">Quick Search CTR</div></div>
+                <div class="biz-tile"><div class="n" id="t-business">0</div><div class="l">Business Page Clicks</div></div>
+                <div class="biz-tile"><div class="n" id="t-listings">0</div><div class="l">Events, Dining &amp; Sales Clicks</div></div>
+            </div>
+
+            <!-- Dedicated Separated Category: Searches & Search Results -->
+            <div class="biz-card">
+                <h2 style="font-size: 19px; margin: 0 0 4px 0;">&#128269; Searches &amp; Search Results</h2>
+                <p class="muted" style="margin: 0 0 12px 0;">Separated list of Quick Search sponsored keywords, site searches, and clicks from the Search Results page.</p>
+                <div class="biz-scroll">
+                    <table class="biz-table" data-table="search">
+                        <thead>
+                            <tr>
+                                <th class="sort-th" data-sort="title">Search / Keyword<span class="sort-ind"></span></th>
+                                <th class="sort-th" data-sort="kind">Type<span class="sort-ind"></span></th>
+                                <th class="sort-th" data-sort="clicks">Clicks<span class="sort-ind"></span></th>
+                                <th class="sort-th" data-sort="unique_visitors">Unique Visitors<span class="sort-ind"></span></th>
+                                <th class="sort-th" data-sort="last_click">Last Activity<span class="sort-ind"></span></th>
+                            </tr>
+                        </thead>
+                        <tbody id="search-body"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Sponsored Quick Search Spots -->
+            <div class="biz-card">
+                <h2 style="font-size: 19px; margin: 0 0 10px 0;">&#11088; Sponsored Quick Search Spots</h2>
+                <div class="biz-scroll">
+                    <table class="biz-table">
+                        <thead><tr><th>Keyword</th><th>Takes Visitors To</th><th>Runs</th><th>Status</th><th>Impressions</th><th>Clicks</th><th>CTR</th></tr></thead>
+                        <tbody id="spots-body"></tbody>
+                    </table>
+                </div>
+                <div class="no-print" style="margin-top: 14px; padding-top: 14px; border-top: 1px solid #f1f5f9; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
+                    <div>
+                        <strong style="color: #0f172a;">Want to sponsor a Quick Search keyword?</strong>
+                        <div class="muted" style="font-size: 13px;">Featured placement in the site-wide Quick Search bar — $7/week or $25/month CAD (~18% savings).</div>
+                    </div>
+                    <a href="/advertise" class="btn btn-primary btn-sm" style="text-decoration: none; white-space: nowrap;">Buy Ad Space &rarr;</a>
+                </div>
+            </div>
+
+            <!-- Business Page, Listings & Newsletter Clicks -->
+            <div class="biz-card">
+                <h2 style="font-size: 19px; margin: 0 0 10px 0;">&#128196; Business Page, Listings &amp; Newsletter</h2>
+                <div class="biz-scroll">
+                    <table class="biz-table" data-table="listings">
+                        <thead>
+                            <tr>
+                                <th class="sort-th" data-sort="title">Listing / Link<span class="sort-ind"></span></th>
+                                <th class="sort-th" data-sort="kind">Category<span class="sort-ind"></span></th>
+                                <th class="sort-th" data-sort="clicks">Clicks<span class="sort-ind"></span></th>
+                                <th class="sort-th" data-sort="unique_visitors">Unique Visitors<span class="sort-ind"></span></th>
+                                <th class="sort-th" data-sort="last_click">Last Click<span class="sort-ind"></span></th>
+                            </tr>
+                        </thead>
+                        <tbody id="listings-body"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Photo Gallery Ads -->
+            <div class="biz-card">
+                <h2 style="font-size: 19px; margin: 0 0 10px 0;">&#128247; Photo Gallery Ads</h2>
+                <div class="biz-scroll">
+                    <table class="biz-table">
+                        <thead>
+                            <tr>
+                                <th>Photo Caption</th>
+                                <th>Sponsored</th>
+                                <th>Impressions</th>
+                                <th>Clicks</th>
+                                <th>CTR</th>
+                            </tr>
+                        </thead>
+                        <tbody id="gallery-spots-body"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- By Day / By Month Numeric Table -->
+            <div class="biz-card">
+                <h2 id="time-table-title" style="font-size: 19px; margin: 0 0 10px 0;">By Day</h2>
+                <div class="biz-scroll">
+                    <table class="biz-table">
+                        <thead>
+                            <tr>
+                                <th id="time-col-label">Day</th>
+                                <th>Views</th>
+                                <th>Gallery Imp.</th>
+                                <th>Gallery Clicks</th>
+                                <th>Searches &amp; Results</th>
+                                <th>QS Impressions</th>
+                                <th>Business Page</th>
+                                <th>Listings</th>
+                                <th>Newsletter</th>
+                            </tr>
+                        </thead>
+                        <tbody id="time-body"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- All Business Listings & Past Events Archive (Admin, Crawler & Account Posts — 10 per page) -->
+            <div class="biz-card" id="biz-history-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:8px;">
+                    <div>
+                        <h2 style="font-size: 19px; margin: 0 0 4px 0;">&#128197; Your Business Listings &amp; Past Events Archive</h2>
+                        <p class="muted" style="margin: 0;">All current and previous events, dining specials, and sales posted for your business by Admin, Crawler, or your account (paginated at 10 listings per page).</p>
+                    </div>
+                </div>
+                <div class="biz-scroll">
+                    <table class="biz-table">
+                        <thead>
+                            <tr>
+                                <th>Title</th>
+                                <th>Type</th>
+                                <th>Event / Offer Date</th>
+                                <th>Status</th>
+                                <th>Views</th>
+                                <th>Link</th>
+                            </tr>
+                        </thead>
+                        <tbody id="biz-history-body"></tbody>
+                    </table>
+                </div>
+                <div id="biz-history-pager" class="no-print" style="display:none;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid #f1f5f9;">
+                    <span id="biz-history-page-info" class="muted" style="font-weight:700;"></span>
+                    <div style="display:flex;gap:8px;">
+                        <button type="button" id="biz-history-prev" class="btn btn-secondary btn-sm">Previous</button>
+                        <button type="button" id="biz-history-next" class="btn btn-primary btn-sm">Next</button>
+                    </div>
+                </div>
+            </div>
+            <details id="biz-help-section" class="wg-admin-guide" style="margin-top: 18px;">
+                <summary><span>&#10067; Help: How to Use Your Business &amp; Advertiser Dashboard</span><span style="font-size:11px;color:#475569;">Click to hide/show</span></summary>
+                <ol>
+                    <li><strong>Sign In &amp; Update Your Profile:</strong> Sign in with your verified business email (Magic Link or password). Use <strong>Actions &amp; Tools &rarr; Edit Profile, Photos &amp; Menu</strong> to update your phone, website, address, hours, photos, or menu.</li>
+                    <li><strong>Post Events, Dining Specials &amp; Sales:</strong> Use <strong>Actions &amp; Tools</strong> to post new listings (manually or with Snap &amp; Read), or click <strong>Re-run / Copy</strong> on any past listing in your archive below.</li>
+                    <li><strong>Check Your Views, Impressions &amp; Clicks:</strong> Filter by custom <strong>From / To</strong> dates or past <strong>Archived Months</strong>, switch between <strong>Numbers</strong> and <strong>Chart</strong>, or print your report.</li>
+                    <li><strong>Turn Email Reports ON or OFF Anytime:</strong> Toggle <strong>Weekly Email (Tue&ndash;Mon)</strong> and <strong>Monthly Email</strong> summaries above.</li>
+                </ol>
+            </details>
+        </div>
+
+        <!-- ================================================================ -->
+        <!-- PANEL B: CHART VIEW (shown ONLY when Chart mode is active)       -->
+        <!-- ================================================================ -->
+        <div id="panel-chart" role="tabpanel" aria-labelledby="mode-chart" style="display: none;">
+            <div class="biz-card">
+                <h2 id="chart-trend-title" style="font-size: 19px; margin: 0 0 8px 0;">Clicks Over Time (By Day)</h2>
+                <div class="chart-legend">
+                    <span><i class="swatch" style="background:#0284c7;"></i> Searches &amp; Search Results</span>
+                    <span><i class="swatch" style="background:#00008b;"></i> Business Page</span>
+                    <span><i class="swatch" style="background:#f59e0b;"></i> Listings (Events, Dining, Sales)</span>
+                    <span><i class="swatch" style="background:#10b981;"></i> Newsletter</span>
+                </div>
+                <div id="trend-chart-wrap" class="chart-svg-wrap"></div>
+            </div>
+
+            <div class="biz-card">
+                <h2 style="font-size: 19px; margin: 0 0 14px 0;">Clicks by Category</h2>
+                <div id="category-chart-wrap"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Edit Business Profile, Images & Menu Modal (Admin Approval Required) -->
+    <div id="modal-biz-update" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="biz-update-title">
+        <div class="modal-dialog" style="max-width: 720px; max-height: 90vh; overflow-y: auto;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;border-bottom:1px solid #e2e8f0;padding-bottom:10px;">
+                <h2 id="biz-update-title" style="margin:0;font-size:18px;color:#0f172a;">&#9999;&#65039; Edit Business Profile, Photos &amp; Menu</h2>
+                <button type="button" id="btn-close-update" class="btn btn-secondary btn-sm" aria-label="Close">&times;</button>
+            </div>
+            <p class="muted" style="margin:0 0 12px 0;font-size:13px;">Update your business details, description, photos, and menu. An admin will review and approve changes before they go live.</p>
+            <div id="upd-pending-notice" style="display:none;margin-bottom:12px;padding:10px 12px;border-radius:10px;background:#fffbeb;border:1px solid #fde68a;color:#92400e;font-size:13px;">
+                &#9203; You have a pending update waiting for admin approval. Pre-filled with your latest submitted changes.
+            </div>
+            <form id="biz-update-form">
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;">
+                    <div class="form-group">
+                        <label for="upd-location">Street Address / Location</label>
+                        <input type="text" id="upd-location" class="form-control" placeholder="123 Main St">
+                    </div>
+                    <div class="form-group">
+                        <label for="upd-community">Community Area</label>
+                        <input type="text" id="upd-community" class="form-control" placeholder="e.g. Keswick">
+                    </div>
+                    <div class="form-group">
+                        <label for="upd-phone">Phone Number</label>
+                        <input type="tel" id="upd-phone" class="form-control" placeholder="(905) 555-0123">
+                    </div>
+                    <div class="form-group">
+                        <label for="upd-link">Website URL</label>
+                        <input type="url" id="upd-link" class="form-control" placeholder="https://yourbusiness.ca">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="upd-email">Contact / Reporting Email</label>
+                    <input type="email" id="upd-email" class="form-control" placeholder="owner@yourbusiness.ca">
+                </div>
+                <div class="form-group">
+                    <label style="display:block;margin-bottom:6px;">Dining / Service Options (optional)</label>
+                    <div style="display:flex;gap:14px;flex-wrap:wrap;">
+                        <label style="display:inline-flex;align-items:center;gap:6px;font-weight:600;"><input type="checkbox" class="upd-svc-opt" value="Dine-In"> Dine-In</label>
+                        <label style="display:inline-flex;align-items:center;gap:6px;font-weight:600;"><input type="checkbox" class="upd-svc-opt" value="Take-Out"> Take-Out</label>
+                        <label style="display:inline-flex;align-items:center;gap:6px;font-weight:600;"><input type="checkbox" class="upd-svc-opt" value="Delivery"> Delivery</label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="upd-notes">Public Business Description / About</label>
+                    <textarea id="upd-notes" class="form-control" rows="4" placeholder="Describe your business, hours, specialties..."></textarea>
+                </div>
+                <div class="form-group" style="padding:12px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;">
+                    <label style="display:block;margin-bottom:8px;">Main Business Photo</label>
+                    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px;">
+                        <img id="upd-image-preview" src="" alt="" style="display:none;width:56px;height:56px;object-fit:cover;border-radius:8px;border:1px solid #cbd5e1;">
+                        <input type="file" id="upd-image-file" accept="image/jpeg,image/png,image/webp" style="display:none;">
+                        <button type="button" id="btn-upd-image-pick" class="btn btn-secondary btn-sm">&#128247; Upload Main Photo</button>
+                        <button type="button" id="btn-upd-image-clear" class="btn btn-secondary btn-sm">Clear</button>
+                    </div>
+                    <input type="text" id="upd-image-url" class="form-control" placeholder="Or paste https://... image URL">
+                </div>
+                <div class="form-group" style="padding:12px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+                        <label style="margin:0;">Photo Gallery (up to 6 photos)</label>
+                        <div>
+                            <span id="upd-gallery-count" class="muted" style="font-size:12px;margin-right:8px;">0 / 6</span>
+                            <input type="file" id="upd-gallery-files" accept="image/jpeg,image/png,image/webp" multiple style="display:none;">
+                            <button type="button" id="btn-upd-gallery-pick" class="btn btn-secondary btn-sm">+ Add Gallery Photos</button>
+                        </div>
+                    </div>
+                    <div id="upd-gallery-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px;"></div>
+                </div>
+                <div class="form-group" style="padding:12px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+                        <label style="margin:0;">&#127869;&#65039; Menu &amp; Price List</label>
+                        <button type="button" id="btn-add-menu-section" class="btn btn-secondary btn-sm">+ Add Menu Section</button>
+                    </div>
+                    <div id="upd-menu-sections" style="display:flex;flex-direction:column;gap:10px;"></div>
+                </div>
+                <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px;">
+                    <button type="button" id="btn-cancel-update" class="btn btn-secondary btn-sm">Cancel</button>
+                    <button type="submit" id="btn-submit-update" class="btn btn-primary btn-sm">Submit for Admin Approval</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Join Welcome Hamper Modal -->
+<div id="modal-join-hamper" class="no-print" style="display:none;position:fixed;inset:0;z-index:10050;background:rgba(15,23,42,0.65);align-items:center;justify-content:center;padding:16px;">
+    <div style="background:#fff;border-radius:16px;max-width:520px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,0.25);padding:20px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <h2 style="margin:0;font-size:18px;color:#0f172a;">&#127873; Join the Welcome Hamper Program</h2>
+            <button type="button" id="btn-close-hamper" class="btn btn-secondary btn-sm" aria-label="Close">&times;</button>
+        </div>
+        <p class="muted" style="margin:0 0 12px 0;font-size:13px;">Propose a free newcomer coupon or perk for new residents. Admin will review and activate your offer in the Welcome Hamper.</p>
+        <div id="hamper-join-msg" style="display:none;margin-bottom:10px;padding:10px 12px;border-radius:8px;font-size:13px;font-weight:700;"></div>
+        <form id="hamper-join-form">
+            <div class="form-group">
+                <label for="hj-title">Coupon / Offer Title *</label>
+                <input type="text" id="hj-title" class="form-control" required placeholder="e.g. Free Coffee with Any Pastry, 15% Off First Visit">
+            </div>
+            <div class="form-group">
+                <label for="hj-details">Offer Details &amp; Terms</label>
+                <textarea id="hj-details" class="form-control" rows="3" placeholder="Any terms, expiry, or redemption notes (e.g. 1 per new household)"></textarea>
+            </div>
+            <div class="form-group">
+                <label for="hj-email">Contact Email *</label>
+                <input type="email" id="hj-email" class="form-control" required placeholder="owner@yourbusiness.ca">
+            </div>
+            <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px;">
+                <button type="button" id="btn-cancel-hamper" class="btn btn-secondary btn-sm">Cancel</button>
+                <button type="submit" id="btn-submit-hamper" class="btn btn-primary btn-sm">Submit Hamper Offer</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- FOOTER LOCKED DOWN: Do not modify unless explicitly requested by the user. -->
+    <footer class="site-footer">
+        <div class="site-footer-inner">
+            <div class="footer-grid">
+                <!-- Column 1: Your Community -->
+                <div class="footer-col">
+                    <a href="/">
+                        <img src="/welcomegeorgina-logo-footer.png" alt="Your Community" class="footer-logo" onerror="this.onerror=null; this.src='welcomegeorgina-logo-footer.png';">
+                    </a>
+                    <p class="footer-desc">
+                        Connecting community, newcomers, and local businesses across Georgina in Keswick, Sutton, Jackson's Point, Pefferlaw, Ontario.
+                    </p>
+                    <div class="footer-briefing-box">
+                        <span class="footer-briefing-title">Weekly Community Briefing</span>
+                        <p class="footer-briefing-desc">Both Monday (Mon–Fri) &amp; Thursday (this coming &amp; next weekend, Fri–Sun) editions.</p>
+                    </div>
+                    <div style="margin-top: 12px;">
+                        <a href="/weather" class="footer-weather-btn">
+                            <span>☀️ Lake Simcoe Waterfront</span>
+                            <span>•</span>
+                            <span style="color: #fbbf24;">7-Day Forecast &rarr;</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Column 2: Community & Calendars -->
+                <div class="footer-col">
+                    <details class="footer-accordion" open>
+                        <summary class="footer-heading">
+                            <span>📅 Community &amp; Calendars</span>
+                            <span class="footer-accordion-icon">▼</span>
+                        </summary>
+                        <ul class="footer-links">
+                            <li><a href="/events">📅 6-Week Events Calendar</a></li>
+                            <li><a href="/news/newsroom.html" style="color: #93c5fd; font-weight: 700;">📰 90-Day Newsroom Calendar &rarr;</a></li>
+                            <li><a href="/weather">☀️ 7-Day Community Weather</a></li>
+                            <li><a href="/subscribe" style="color: #fde047; font-weight: 800;">📬 Weekly Briefing &rarr;</a></li>
+                            <li><a href="/newsletter">📰 Past Newsletter Archive</a></li>
+                            <li><a href="https://www.facebook.com/profile.php?id=61580360807731" target="_blank" rel="noopener noreferrer">📘 Follow us on Facebook</a></li>
+                        </ul>
+                    </details>
+                </div>
+
+                <!-- Column 3: Submissions -->
+                <div class="footer-col">
+                    <details class="footer-accordion" open>
+                        <summary class="footer-heading">
+                            <span>🏪 Submissions</span>
+                            <span class="footer-accordion-icon">▼</span>
+                        </summary>
+                        <ul class="footer-links">
+                            <li><a href="/my-submissions" style="color: #fde047; font-weight: 800;">🏪 My Submissions &rarr;</a></li>
+                            <li><a href="/submit-event">📅 Submit an Event</a></li>
+                            <li><a href="/submission?tab=dining">🍽️ Submit a Dining Special</a></li>
+                            <li><a href="/submission?tab=sales">🏷️ Submit a Sale</a></li>
+                            <li><a href="/hamper/">🎁 Welcome Hamper for New Residents</a></li>
+                            <li><a href="/directory">🏢 Business Directory</a></li>
+                        </ul>
+                    </details>
+                </div>
+
+                <!-- Column 4: Portals & Administration -->
+                <div class="footer-col">
+                    <details class="footer-accordion" open>
+                        <summary class="footer-heading">
+                            <span>🔐 Accounts &amp; Legal</span>
+                            <span class="footer-accordion-icon">▼</span>
+                        </summary>
+                        <ul class="footer-links">
+                            <li><a href="/login" style="color: #60a5fa; font-weight: 800;">🔐 All Accounts Sign In &rarr;</a></li>
+                            <li><a href="/staff/admin-approvals.html">🛡️ Admin &amp; Staff Operations</a></li>
+                            <li><a href="/knowledge-base">❓ Help Center &amp; FAQ</a></li>
+                            <li><a href="/terms">📜 Terms of Service</a></li>
+                            <li><a href="/privacy">🔒 Privacy Policy</a></li>
+                            <li><a href="/corrections">⚖️ Statement of Corrections</a></li>
+                            <li><a href="/press">📢 Pressroom &amp; Citations</a></li>
+                        </ul>
+                    </details>
+                </div>
+            </div>
+
+            <!-- Bottom Copyright Row -->
+            <div class="footer-bottom-row">
+                <div>&copy; 2026 Your Community. Verified community events, independent dining, store deals, and resident digital perks. We are not responsible for errors or omissions.</div>
+                <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+                    <a href="/terms">Terms of Service</a>
+                    <a href="/privacy">Privacy Policy</a>
+                    <a href="/corrections">Corrections</a>
+                    <a href="/directory">A—Z Directory</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+<script>
+    let client = null;
+    let currentData = null;
+    let viewMode = "numbers"; // 'numbers' | 'chart' (NEVER both at once)
+    let cadence = "day";      // 'day' | 'month'
+    let selectedBusinessId = new URLSearchParams(window.location.search).get("business") || "";
+    let activeArchiveMonth = "";
+    const sortState = {
+        search: { key: "clicks", dir: -1 },
+        listings: { key: "clicks", dir: -1 }
+    };
+
+    const linkHash = new URLSearchParams(window.location.hash.slice(1));
+    const arrivedToSetPassword = linkHash.get("type") === "recovery" || linkHash.get("type") === "invite";
+    const linkError = linkHash.get("error_description");
+
+    const KIND_LABELS = {
+        search_sponsor: "Sponsored Quick Search",
+        search_result: "Search Results Page",
+        search: "Site Search",
+        directory: "Business Page",
+        listing: "Event / Dining / Sale Listing",
+        hamper_offer: "Welcome Hamper",
+        newsletter: "Newsletter"
+    };
+
+    function showAlert(msg, type = "info") {
+        const el = document.getElementById("page-alert");
+        el.className = `alert alert-${type}`;
+        el.textContent = msg;
+        el.style.display = "block";
+    }
+    function clearAlert() { document.getElementById("page-alert").style.display = "none"; }
+    function escapeHtml(str) {
+        return String(str ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+    }
+    function torontoToday() {
+        return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Toronto", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+    }
+    function addDays(iso, n) {
+        const d = new Date(iso + "T12:00:00Z");
+        d.setUTCDate(d.getUTCDate() + n);
+        return d.toISOString().slice(0, 10);
+    }
+    function fmtDay(iso) {
+        return new Date(iso + "T12:00:00Z").toLocaleDateString("en-CA", { timeZone: "UTC", weekday: "short", month: "short", day: "numeric", year: "numeric" });
+    }
+    function fmtShortDay(iso) {
+        return new Date(iso + "T12:00:00Z").toLocaleDateString("en-CA", { timeZone: "UTC", month: "short", day: "numeric" });
+    }
+    function fmtMonth(ym) {
+        if (!ym || !/^\d{4}-\d{2}$/.test(ym)) return ym || "";
+        return new Date(ym + "-15T12:00:00Z").toLocaleDateString("en-CA", { timeZone: "UTC", month: "short", year: "numeric" });
+    }
+    function fmtWhen(ts) {
+        const d = new Date(ts);
+        return isNaN(d) ? "" : d.toLocaleDateString("en-CA", { timeZone: "America/Toronto", month: "short", day: "numeric", year: "numeric" });
+    }
+    function spotStatus(s) {
+        const now = Date.now();
+        if (!s.active) return "Paused";
+        if (now < new Date(s.starts_at).getTime()) return "Scheduled";
+        if (now >= new Date(s.ends_at).getTime()) return "Ended";
+        return "Live";
+    }
+    function setRange(days) {
+        activeArchiveMonth = "";
+        document.getElementById("r-archive").value = "";
+        const to = torontoToday();
+        document.getElementById("r-to").value = to;
+        document.getElementById("r-from").value = addDays(to, -(days - 1));
+    }
+
+    function show(view) {
+        document.getElementById("login-view").style.display = view === "login" ? "block" : "none";
+        document.getElementById("report-view").style.display = view === "report" ? "block" : "none";
+        document.getElementById("setpw-view").style.display = view === "setpw" ? "block" : "none";
+        document.getElementById("btn-logout").style.display = view === "report" ? "inline-flex" : "none";
+    }
+
+    // Mutually exclusive Numbers vs Chart switcher
+    function setViewMode(mode) {
+        viewMode = mode === "chart" ? "chart" : "numbers";
+        const isNumbers = viewMode === "numbers";
+        document.getElementById("mode-numbers").setAttribute("aria-selected", String(isNumbers));
+        document.getElementById("mode-chart").setAttribute("aria-selected", String(!isNumbers));
+        document.getElementById("panel-numbers").style.display = isNumbers ? "block" : "none";
+        document.getElementById("panel-chart").style.display = isNumbers ? "none" : "block";
+        if (!isNumbers && currentData) renderCharts();
+    }
+
+    function setCadence(c) {
+        cadence = c === "month" ? "month" : "day";
+        document.getElementById("cadence-day").setAttribute("aria-selected", String(cadence === "day"));
+        document.getElementById("cadence-month").setAttribute("aria-selected", String(cadence === "month"));
+        if (currentData) renderActiveView();
+    }
+
+    function matchesSearch(fields) {
+        const q = document.getElementById("biz-filter").value.trim().toLowerCase();
+        if (!q) return true;
+        const hay = fields.map(x => String(x || "").toLowerCase()).join(" ");
+        return q.split(/\s+/).every(tok => hay.includes(tok));
+    }
+    function sortList(rows, name) {
+        const st = sortState[name];
+        return rows.slice().sort((a, b) => {
+            const av = a[st.key] ?? "", bv = b[st.key] ?? "";
+            if (typeof av === "number" || typeof bv === "number") return (Number(av || 0) - Number(bv || 0)) * st.dir;
+            return String(av).localeCompare(String(bv), undefined, { numeric: true, sensitivity: "base" }) * st.dir;
+        });
+    }
+
+    async function loadArchiveDropdown(bizId) {
+        try {
+            await client.rpc("wg_ensure_monthly_archives");
+            const { data } = await client.rpc("wg_list_click_archives", { business_id_input: bizId || null });
+            const sel = document.getElementById("r-archive");
+            sel.innerHTML = `<option value="">Live Date Range</option>` + (data || []).map(a =>
+                `<option value="${escapeHtml(a.archive_month)}">${escapeHtml(fmtMonth(a.archive_month))}</option>`
+            ).join("");
+            sel.value = activeArchiveMonth || "";
+        } catch (_) {}
+    }
+
+    async function loadArchivedMonth(ym) {
+        clearAlert();
+        const { data, error } = await client.rpc("wg_get_click_archive", { month_input: ym, business_id_input: selectedBusinessId || null });
+        if (error || !data) { showAlert("No archived report found for " + ym + ".", "warning"); return; }
+        activeArchiveMonth = ym;
+        const sum = data.summary || {};
+        currentData = {
+            ...(currentData || {}),
+            linked: true,
+            from: ym + "-01",
+            to: ym + " (Archived)",
+            totals: {
+                total_clicks: sum.total_clicks ?? sum.clicks ?? 0,
+                search_clicks: sum.search_clicks ?? 0,
+                sponsored_clicks: sum.sponsored_clicks ?? 0,
+                sponsored_impressions: sum.sponsored_impressions ?? 0,
+                sponsored_ctr: sum.sponsored_ctr ?? 0,
+                business_page: sum.business_page ?? 0,
+                listings: sum.listings ?? 0,
+                newsletter: sum.newsletter ?? sum.newsletter_clicks ?? 0
+            },
+            search_items: data.by_search || [],
+            listing_items: data.by_item || [],
+            spots: (currentData && currentData.spots) || [],
+            daily: data.by_day || [],
+            monthly: [{
+                month: ym,
+                search_clicks: sum.search_clicks ?? 0,
+                sponsored_impressions: sum.sponsored_impressions ?? 0,
+                business_page: sum.business_page ?? 0,
+                listings: sum.listings ?? 0,
+                newsletter: sum.newsletter ?? sum.newsletter_clicks ?? 0
+            }]
+        };
+        renderActiveView();
+    }
+
+    async function loadReport() {
+        clearAlert();
+        activeArchiveMonth = "";
+        const from = document.getElementById("r-from").value;
+        const to = document.getElementById("r-to").value;
+        if (!from || !to || from > to) { showAlert("Pick a start date on or before the end date.", "warning"); return; }
+
+        const { data, error } = await client.rpc("wg_my_business_report", {
+            from_input: from,
+            to_input: to,
+            business_id_input: selectedBusinessId || null
+        });
+        if (error) { showAlert("Could not load the report. Please try again.", "danger"); return; }
+        if (!data || !data.linked) {
+            show("report");
+            document.getElementById("biz-name").textContent = "Account not set up yet";
+            showAlert("This login is not linked to a business yet. Please email contact@yourdomain.ca.", "warning");
+            return;
+        }
+        currentData = data;
+
+        const isAdmin = data.viewer_role === "admin";
+        const badge = document.getElementById("role-badge");
+        badge.style.display = "inline-flex";
+        badge.className = "role-pill " + (isAdmin ? "role-admin" : "role-merchant");
+        badge.textContent = isAdmin ? "Admin View" : "Merchant View";
+        document.getElementById("staff-clicks-link").style.display = isAdmin ? "inline-flex" : "none";
+
+        const adminBar = document.getElementById("admin-biz-bar");
+        if (isAdmin) {
+            adminBar.style.display = "block";
+            const sel = document.getElementById("admin-biz-select");
+            if (sel.options.length <= 1 && Array.isArray(data.businesses_list)) {
+                sel.innerHTML = `<option value="">All Businesses (Site Overview)</option>` +
+                    data.businesses_list.map(b => `<option value="${escapeHtml(b.id)}">${escapeHtml(b.name)}</option>`).join("");
+            }
+            sel.value = selectedBusinessId || "";
+        } else {
+            adminBar.style.display = "none";
+        }
+
+        document.getElementById("biz-name").textContent = data.business.name;
+        document.getElementById("r-from").value = data.from;
+        document.getElementById("r-to").value = data.to;
+        syncEmailPrefButtons(data.business.weekly_report_enabled !== false, data.business.monthly_report_enabled !== false);
+        await loadArchiveDropdown(isAdmin ? (selectedBusinessId || null) : data.business.id);
+        await loadBusinessListingsHistory(data.business);
+        renderActiveView();
+        show("report");
+    }
+
+    const BIZ_HISTORY_PAGE_SIZE = 10;
+    let bizHistoryRows = [];
+    let bizHistoryPage = 1;
+
+    function isHistoryRowExpired(row) {
+        const today = torontoToday();
+        const exp = String(row.expires_after || "").slice(0, 10);
+        const start = String(row.event_start_date || "").slice(0, 10);
+        if (exp && exp < today) return true;
+        const lbl = String(row.event_date_label || "");
+        const isRec = row.date_type === "recurring" || Boolean(row.recurrence_rule) || /\b(every|weekly|daily|monthly|ongoing|recurring)\b/i.test(lbl);
+        if (!isRec && row.date_type !== "date_range" && start && start < today) return true;
+        return false;
+    }
+
+    function historyDetailPath(row) {
+        const c = String(row.category || "").toLowerCase();
+        const key = row.slug || row.id;
+        if (["dining", "restaurant", "food_and_drink", "dining_deals"].includes(c)) return "/dining/" + key;
+        if (["sale", "sales", "local_sales", "special_sale", "sales_deal"].includes(c) || String(row.title || "").startsWith("[Sale]")) return "/sales/" + key;
+        return "/events/" + key;
+    }
+
+    async function loadBusinessListingsHistory(biz) {
+        bizHistoryRows = [];
+        bizHistoryPage = 1;
+        if (!client || !biz || (!biz.id && !biz.name) || biz.name === "All Businesses (Site Overview)") {
+            renderBusinessListingsHistory();
+            return;
+        }
+        try {
+            const bName = String(biz.name || "").trim();
+            const shortBase = bName.replace(/^the\s+/i, "").replace(/\s*\([^)]*\)\s*/g, " ").split(/\s+-\s+/)[0].trim();
+            const fuzzyBase = (shortBase.length >= 3 ? shortBase : bName).replace(/[\\%_]/g, "\\$&");
+            let q = client
+                .from("vendor_events")
+                .select("id, slug, title, category, business_name, event_date_label, event_start_date, expires_after, date_type, recurrence_rule, view_count, created_at, summary, price_text, location, community, link, image_url, gallery_urls, service_options")
+                .eq("status", "approved")
+                .order("event_start_date", { ascending: false, nullsFirst: false })
+                .limit(200);
+            if (biz.id && fuzzyBase.length >= 3) {
+                q = q.or(`directory_listing_id.eq.${biz.id},business_name.ilike.%${fuzzyBase}%`);
+            } else if (biz.id) {
+                q = q.eq("directory_listing_id", biz.id);
+            } else {
+                q = q.ilike("business_name", `%${fuzzyBase}%`);
+            }
+            const { data } = await q;
+            const genericMenuRe = /^(regular menu(\s*(&|•)\s*(local\s*)?dining\s*info)?|menu\s*&\s*(local\s*)?dining\s*info|no current special(s)?|regular menu\s*•\s*no current special(s)?|dining\s*listing)$/i;
+            bizHistoryRows = (data || []).filter(r => !genericMenuRe.test(String(r.title || "").trim()));
+        } catch (_) {}
+        renderBusinessListingsHistory();
+    }
+
+    function renderBusinessListingsHistory() {
+        const tbody = document.getElementById("biz-history-body");
+        const pager = document.getElementById("biz-history-pager");
+        const info = document.getElementById("biz-history-page-info");
+        const prevBtn = document.getElementById("biz-history-prev");
+        const nextBtn = document.getElementById("biz-history-next");
+        if (!tbody) return;
+        const filtered = bizHistoryRows.filter(r => matchesSearch([r.title, r.category, r.event_date_label, r.event_start_date]));
+        if (!filtered.length) {
+            tbody.innerHTML = `<tr><td colspan="6" class="muted">No events, specials, or sales recorded for this business yet.</td></tr>`;
+            if (pager) pager.style.display = "none";
+            return;
+        }
+        const totalPages = Math.max(1, Math.ceil(filtered.length / BIZ_HISTORY_PAGE_SIZE));
+        if (bizHistoryPage > totalPages) bizHistoryPage = totalPages;
+        if (bizHistoryPage < 1) bizHistoryPage = 1;
+        const startIdx = (bizHistoryPage - 1) * BIZ_HISTORY_PAGE_SIZE;
+        const pageItems = filtered.slice(startIdx, startIdx + BIZ_HISTORY_PAGE_SIZE);
+        tbody.innerHTML = pageItems.map(r => {
+            const archived = isHistoryRowExpired(r);
+            const c = String(r.category || "").toLowerCase();
+            const typeLabel = ["dining", "restaurant", "food_and_drink", "dining_deals"].includes(c) ? "Dining"
+                : (["sale", "sales", "local_sales", "special_sale", "sales_deal"].includes(c) || String(r.title || "").startsWith("[Sale]")) ? "Sale" : "Event";
+            const dateDisp = r.event_start_date ? fmtDay(String(r.event_start_date).slice(0, 10)) : (r.event_date_label || fmtWhen(r.created_at));
+            const statusPill = archived
+                ? `<span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;background:#f1f5f9;color:#475569;border:1px solid #cbd5e1;">Archived (Past)</span>`
+                : `<span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;background:#dcfce7;color:#166534;border:1px solid #86efac;">Live</span>`;
+            return `<tr>
+                <td><strong>${escapeHtml(r.title)}</strong></td>
+                <td>${escapeHtml(typeLabel)}</td>
+                <td style="white-space:nowrap;">${escapeHtml(dateDisp)}</td>
+                <td>${statusPill}</td>
+                <td>${Number(r.view_count || 0).toLocaleString("en-CA")}</td>
+                <td><a href="${escapeHtml(historyDetailPath(r))}" style="font-weight:800;color:#00008b;">View &rarr;</a> <button type="button" class="btn btn-secondary btn-sm biz-rerun-btn" data-id="${escapeHtml(r.id)}" style="margin-left:6px;padding:4px 10px;font-size:12px;">Re-run / Copy</button></td>
+            </tr>`;
+        }).join("");
+        tbody.querySelectorAll(".biz-rerun-btn").forEach((btn) => {
+            btn.onclick = () => {
+                const row = bizHistoryRows.find((x) => String(x.id) === String(btn.dataset.id));
+                if (!row) return;
+                const c = String(row.category || "").toLowerCase();
+                const tab = ["dining", "restaurant", "food_and_drink", "dining_deals"].includes(c) ? "dining"
+                    : (["sale", "sales", "local_sales", "special_sale", "sales_deal"].includes(c) || String(row.title || "").startsWith("[Sale]")) ? "sale" : "event";
+                try {
+                    sessionStorage.setItem("wg_rerun_draft", JSON.stringify({
+                        kind: tab,
+                        title: String(row.title || "").replace(/^\[Sale\]\s*/i, "").trim(),
+                        businessName: row.business_name || currentData?.business?.name || "",
+                        category: row.category || "",
+                        summary: row.summary || "",
+                        priceText: row.price_text || "",
+                        location: row.location || currentData?.business?.location || "",
+                        community: row.community || currentData?.business?.community || "",
+                        link: row.link || "",
+                        imageUrl: row.image_url || "",
+                        galleryUrls: Array.isArray(row.gallery_urls) ? row.gallery_urls : [],
+                        serviceOptions: Array.isArray(row.service_options) ? row.service_options : []
+                    }));
+                } catch (_) {}
+                window.location.href = `/submission?tab=${tab}&rerun=1`;
+            };
+        });
+        if (pager) {
+            if (filtered.length > BIZ_HISTORY_PAGE_SIZE) {
+                pager.style.display = "flex";
+                if (info) info.textContent = `Showing ${startIdx + 1}\u2013${Math.min(startIdx + BIZ_HISTORY_PAGE_SIZE, filtered.length)} of ${filtered.length} listings (Page ${bizHistoryPage} of ${totalPages} \u2022 10 per page)`;
+                if (prevBtn) {
+                    prevBtn.disabled = bizHistoryPage <= 1;
+                    prevBtn.onclick = () => { if (bizHistoryPage > 1) { bizHistoryPage--; renderBusinessListingsHistory(); } };
+                }
+                if (nextBtn) {
+                    nextBtn.disabled = bizHistoryPage >= totalPages;
+                    nextBtn.onclick = () => { if (bizHistoryPage < totalPages) { bizHistoryPage++; renderBusinessListingsHistory(); } };
+                }
+            } else {
+                pager.style.display = "none";
+            }
+        }
+    }
+
+    function renderActiveView() {
+        if (!currentData) return;
+        document.getElementById("print-title").textContent = `${currentData.business?.name || "Your Community"} — Click & Search Stats`;
+        document.getElementById("print-meta").textContent =
+            (activeArchiveMonth ? `Archived Month: ${fmtMonth(activeArchiveMonth)}` : `Period: ${currentData.from} to ${currentData.to}`)
+            + ` • Generated ${fmtWhen(new Date().toISOString())}`;
+
+        renderNumbers();
+        if (viewMode === "chart") renderCharts();
+    }
+
+    let weeklyPrefState = false;
+    let monthlyPrefState = false;
+    function syncEmailPrefButtons(w, m) {
+        weeklyPrefState = Boolean(w);
+        monthlyPrefState = Boolean(m);
+        const bw = document.getElementById("btn-toggle-weekly");
+        const bm = document.getElementById("btn-toggle-monthly");
+        if (bw) {
+            bw.textContent = `Weekly Email (Tue\u2013Mon): ${weeklyPrefState ? "ON" : "OFF"}`;
+            bw.style.background = weeklyPrefState ? "#ecfdf5" : "#f1f5f9";
+            bw.style.color = weeklyPrefState ? "#065f46" : "#475569";
+            bw.style.borderColor = weeklyPrefState ? "#a7f3d0" : "#cbd5e1";
+        }
+        if (bm) {
+            bm.textContent = `Monthly Email: ${monthlyPrefState ? "ON" : "OFF"}`;
+            bm.style.background = monthlyPrefState ? "#ecfdf5" : "#f1f5f9";
+            bm.style.color = monthlyPrefState ? "#065f46" : "#475569";
+            bm.style.borderColor = monthlyPrefState ? "#a7f3d0" : "#cbd5e1";
+        }
+        const hintEl = document.getElementById("email-pref-hint");
+        if (hintEl) {
+            hintEl.textContent = (!weeklyPrefState && !monthlyPrefState)
+                ? "Want your stats emailed automatically? Turn ON Weekly (Wed) or Monthly (3rd) Performance Reports \u2014 free (subject to account verification)."
+                : "Turn weekly (Wednesday) or monthly (3rd) impression, view & click summaries on or off (subject to account verification).";
+        }
+    }
+    async function toggleEmailPref(cadence) {
+        const next = cadence === "monthly" ? !monthlyPrefState : !weeklyPrefState;
+        const bizId = (currentData && currentData.business && currentData.business.id) || selectedBusinessId || null;
+        const { data, error } = await client.rpc("wg_set_weekly_report_pref", {
+            subscribed_input: next,
+            business_id_input: bizId,
+            cadence_input: cadence
+        });
+        if (error || !data || !data.ok) {
+            showAlert("Could not update email report preference.", "warning");
+            return;
+        }
+        syncEmailPrefButtons(cadence === "weekly" ? next : weeklyPrefState, cadence === "monthly" ? next : monthlyPrefState);
+    }
+    document.getElementById("btn-toggle-weekly").onclick = () => toggleEmailPref("weekly");
+    document.getElementById("btn-toggle-monthly").onclick = () => toggleEmailPref("monthly");
+
+    function renderNumbers() {
+        const d = currentData;
+        const t = d.totals || {};
+        document.getElementById("t-total").textContent = Number(t.total_clicks ?? ((t.search_clicks || 0) + (t.business_page || 0) + (t.listings || 0) + (t.newsletter || 0))).toLocaleString("en-CA");
+        document.getElementById("t-views").textContent = Number(t.views || 0).toLocaleString("en-CA");
+        document.getElementById("t-gallery-imp").textContent = Number(t.gallery_impressions || 0).toLocaleString("en-CA");
+        document.getElementById("t-gallery-clicks").textContent = Number(t.gallery_clicks || 0).toLocaleString("en-CA");
+        const upsellBar = document.getElementById("ad-upsell-bar");
+        if (upsellBar) {
+            const totalImp = Number(t.gallery_impressions || 0) + Number(t.sponsored_impressions || 0);
+            upsellBar.style.display = totalImp === 0 ? "block" : "none";
+        }
+        document.getElementById("t-search").textContent = Number(t.search_clicks ?? t.sponsored_clicks ?? 0).toLocaleString("en-CA");
+        document.getElementById("t-sponsored-imp").textContent = Number(t.sponsored_impressions || 0).toLocaleString("en-CA");
+        document.getElementById("t-sponsored-ctr").textContent = Number(t.sponsored_ctr || 0).toFixed(1) + "%";
+        document.getElementById("t-business").textContent = Number(t.business_page || 0).toLocaleString("en-CA");
+        document.getElementById("t-listings").textContent = Number(t.listings || 0).toLocaleString("en-CA");
+
+        const searchRows = sortList(
+            (d.search_items || []).filter(i => matchesSearch([i.title, i.business, i.target_url, KIND_LABELS[i.kind] || i.kind])),
+            "search"
+        );
+        document.getElementById("search-body").innerHTML = searchRows.map(i => `<tr>
+            <td><strong>${escapeHtml(i.title)}</strong>${i.target_url ? `<br><span style="font-size:12px; color:#64748b; word-break:break-all;">${escapeHtml(i.target_url)}</span>` : ""}</td>
+            <td>${escapeHtml(KIND_LABELS[i.kind] || i.kind)}</td>
+            <td><strong>${Number(i.clicks || 0).toLocaleString("en-CA")}</strong></td>
+            <td>${Number(i.unique_visitors || 0).toLocaleString("en-CA")}</td>
+            <td style="white-space:nowrap;">${escapeHtml(fmtWhen(i.last_click))}</td>
+        </tr>`).join("") || `<tr><td colspan="5" class="muted">No search or search-results clicks in this period.</td></tr>`;
+
+        document.getElementById("spots-body").innerHTML = (d.spots || []).map(s => `<tr>
+            <td><strong>${escapeHtml(s.keyword)}</strong></td>
+            <td style="word-break: break-word;">${escapeHtml(s.target_kind === "website" ? s.website_url : (s.target_kind === "business" ? "Your Community Business Page" : `Search for "${(s.search_query || "").trim() || s.keyword}"`))}</td>
+            <td style="white-space: nowrap;">${escapeHtml(fmtWhen(s.starts_at))} to ${escapeHtml(fmtWhen(s.ends_at))}</td>
+            <td>${escapeHtml(spotStatus(s))}</td>
+            <td>${Number(s.impressions || 0).toLocaleString("en-CA")}</td>
+            <td><strong>${Number(s.clicks || 0).toLocaleString("en-CA")}</strong></td>
+            <td><strong style="color:#00008b;">${Number(s.ctr || 0).toFixed(1)}%</strong></td>
+        </tr>`).join("") || `<tr><td colspan="7" class="muted">No sponsored spots yet. Ask us about a Quick Search spot: contact@yourdomain.ca</td></tr>`;
+
+        const listRows = sortList(
+            (d.listing_items || []).filter(i => matchesSearch([i.title, i.business, i.target_url, KIND_LABELS[i.kind] || i.kind])),
+            "listings"
+        );
+        document.getElementById("listings-body").innerHTML = listRows.map(i => `<tr>
+            <td><strong>${escapeHtml(i.title)}</strong>${i.target_url ? `<br><span style="font-size:12px; color:#64748b; word-break:break-all;">${escapeHtml(i.target_url)}</span>` : ""}</td>
+            <td>${escapeHtml(KIND_LABELS[i.kind] || i.kind)}</td>
+            <td><strong>${Number(i.clicks || 0).toLocaleString("en-CA")}</strong></td>
+            <td>${Number(i.unique_visitors || 0).toLocaleString("en-CA")}</td>
+            <td style="white-space:nowrap;">${escapeHtml(fmtWhen(i.last_click))}</td>
+        </tr>`).join("") || `<tr><td colspan="5" class="muted">No business page or listing clicks in this period.</td></tr>`;
+
+        const galSpotsEl = document.getElementById("gallery-spots-body");
+        if (galSpotsEl) {
+            const gRows = (d.gallery_spots || []).filter(g => matchesSearch([g.caption, g.target_url]));
+            galSpotsEl.innerHTML = gRows.map(g => `<tr>
+                <td><strong>${escapeHtml(g.caption || "Gallery Photo")}</strong>${g.target_url ? `<br><span style="font-size:12px; color:#64748b; word-break:break-all;">${escapeHtml(g.target_url)}</span>` : ""}</td>
+                <td>${g.is_sponsored ? "Yes" : "No"}</td>
+                <td>${Number(g.impressions || 0).toLocaleString("en-CA")}</td>
+                <td><strong>${Number(g.clicks || 0).toLocaleString("en-CA")}</strong></td>
+                <td><strong style="color:#00008b;">${Number(g.ctr || 0).toFixed(1)}%</strong></td>
+            </tr>`).join("") || `<tr><td colspan="5" class="muted">No linked photo gallery items in this period.</td></tr>`;
+        }
+
+        const isMonth = cadence === "month";
+        document.getElementById("time-table-title").textContent = isMonth ? "By Month" : "By Day";
+        document.getElementById("time-col-label").textContent = isMonth ? "Month" : "Day";
+        const rows = isMonth ? (d.monthly || []).slice().reverse() : (d.daily || []).slice().reverse();
+        document.getElementById("time-body").innerHTML = rows.map(r => `<tr>
+            <td style="white-space: nowrap;">${escapeHtml(isMonth ? fmtMonth(r.month) : fmtDay(r.day))}</td>
+            <td>${Number(r.views || 0).toLocaleString("en-CA")}</td>
+            <td>${Number(r.gallery_impressions || 0).toLocaleString("en-CA")}</td>
+            <td>${Number(r.gallery_clicks || 0).toLocaleString("en-CA")}</td>
+            <td><strong>${Number(r.search_clicks ?? r.sponsored_clicks ?? 0).toLocaleString("en-CA")}</strong></td>
+            <td>${Number(r.sponsored_impressions || 0).toLocaleString("en-CA")}</td>
+            <td>${Number(r.business_page || 0).toLocaleString("en-CA")}</td>
+            <td>${Number(r.listings || 0).toLocaleString("en-CA")}</td>
+            <td>${Number(r.newsletter || 0).toLocaleString("en-CA")}</td>
+        </tr>`).join("") || `<tr><td colspan="9" class="muted">No activity recorded in this period.</td></tr>`;
+
+        document.querySelectorAll("table[data-table]").forEach(tbl => {
+            const st = sortState[tbl.dataset.table];
+            tbl.querySelectorAll("th.sort-th").forEach(th => {
+                const ind = th.querySelector(".sort-ind");
+                if (ind) ind.textContent = st && th.dataset.sort === st.key ? (st.dir > 0 ? "▲" : "▼") : "";
+            });
+        });
+    }
+
+    function renderCharts() {
+        const d = currentData;
+        const isMonth = cadence === "month";
+        document.getElementById("chart-trend-title").textContent = isMonth ? "Clicks Over Time (By Month)" : "Clicks Over Time (By Day)";
+        const series = (isMonth ? (d.monthly || []) : (d.daily || [])).map(r => ({
+            label: isMonth ? fmtMonth(r.month) : fmtShortDay(r.day),
+            search: Number(r.search_clicks ?? r.sponsored_clicks ?? 0),
+            biz: Number(r.business_page || 0),
+            listings: Number(r.listings || 0),
+            news: Number(r.newsletter || 0)
+        }));
+
+        const wrap = document.getElementById("trend-chart-wrap");
+        if (!series.length) {
+            wrap.innerHTML = `<p class="muted">No data to chart in this date range.</p>`;
+        } else {
+            const maxVal = Math.max(1, ...series.map(s => s.search + s.biz + s.listings + s.news));
+            const barW = Math.max(22, Math.min(54, Math.floor(760 / Math.max(series.length, 1)) - 8));
+            const gap = 8;
+            const padL = 44, padR = 16, padT = 20, padB = 56;
+            const chartH = 220;
+            const svgW = Math.max(460, padL + padR + series.length * (barW + gap));
+            const svgH = padT + chartH + padB;
+
+            let gridLines = "";
+            for (let step = 0; step <= 4; step++) {
+                const v = Math.round((maxVal * step) / 4);
+                const y = padT + chartH - (chartH * step) / 4;
+                gridLines += `<line x1="${padL}" y1="${y}" x2="${svgW - padR}" y2="${y}" stroke="#e2e8f0" stroke-width="1"/>` +
+                    `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="#64748b" font-weight="700">${v}</text>`;
+            }
+
+            const labelEvery = series.length > 16 ? Math.ceil(series.length / 12) : 1;
+            let bars = "";
+            series.forEach((s, idx) => {
+                const x = padL + idx * (barW + gap);
+                const total = s.search + s.biz + s.listings + s.news;
+                let yCur = padT + chartH;
+                const segs = [
+                    { v: s.search, c: "#0284c7", name: "Searches & Results" },
+                    { v: s.biz, c: "#00008b", name: "Business Page" },
+                    { v: s.listings, c: "#f59e0b", name: "Listings" },
+                    { v: s.news, c: "#10b981", name: "Newsletter" }
+                ];
+                segs.forEach(sg => {
+                    if (!sg.v) return;
+                    const h = Math.max(2, (sg.v / maxVal) * chartH);
+                    yCur -= h;
+                    bars += `<rect x="${x}" y="${yCur}" width="${barW}" height="${h}" rx="3" fill="${sg.c}"><title>${escapeHtml(s.label)} — ${sg.name}: ${sg.v}</title></rect>`;
+                });
+                if (total > 0) {
+                    bars += `<text x="${x + barW / 2}" y="${yCur - 5}" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">${total}</text>`;
+                }
+                if (idx % labelEvery === 0) {
+                    bars += `<text x="${x + barW / 2}" y="${padT + chartH + 18}" text-anchor="middle" font-size="11" fill="#475569" font-weight="700">${escapeHtml(s.label)}</text>`;
+                }
+            });
+
+            wrap.innerHTML = `<svg viewBox="0 0 ${svgW} ${svgH}" width="${svgW}" height="${svgH}" role="img" aria-label="Clicks over time bar chart" style="max-width:100%; height:auto;">${gridLines}${bars}</svg>`;
+        }
+
+        // Category Breakdown Chart
+        const t = d.totals || {};
+        const cats = [
+            { label: "Searches & Search Results", value: Number(t.search_clicks ?? t.sponsored_clicks ?? 0), color: "#0284c7" },
+            { label: "Business Page", value: Number(t.business_page || 0), color: "#00008b" },
+            { label: "Listings (Events, Dining, Sales)", value: Number(t.listings || 0), color: "#f59e0b" },
+            { label: "Newsletter", value: Number(t.newsletter || 0), color: "#10b981" }
+        ];
+        const maxCat = Math.max(1, ...cats.map(c => c.value));
+        document.getElementById("category-chart-wrap").innerHTML = cats.map(c => {
+            const pct = Math.round((c.value / maxCat) * 100);
+            return `<div class="cat-bar-row">
+                <div style="font-size:14px; font-weight:800; color:#1e293b;">${escapeHtml(c.label)}</div>
+                <div class="cat-bar-track"><div class="cat-bar-fill" style="width:${c.value > 0 ? Math.max(3, pct) : 0}%; background:${c.color};"></div></div>
+                <div style="font-size:15px; font-weight:900; color:#0f172a; text-align:right;">${c.value.toLocaleString("en-CA")}</div>
+            </div>`;
+        }).join("");
+    }
+
+    document.getElementById("mode-numbers").addEventListener("click", () => setViewMode("numbers"));
+    document.getElementById("mode-chart").addEventListener("click", () => setViewMode("chart"));
+    document.getElementById("cadence-day").addEventListener("click", () => setCadence("day"));
+    document.getElementById("cadence-month").addEventListener("click", () => setCadence("month"));
+    document.getElementById("btn-print").addEventListener("click", () => window.print());
+    document.getElementById("biz-filter").addEventListener("input", () => { if (currentData) renderNumbers(); });
+    document.getElementById("admin-biz-select").addEventListener("change", (e) => {
+        selectedBusinessId = e.target.value;
+        loadReport();
+    });
+    document.getElementById("r-archive").addEventListener("change", (e) => {
+        if (e.target.value) loadArchivedMonth(e.target.value);
+        else loadReport();
+    });
+
+    document.querySelectorAll("table[data-table] th.sort-th").forEach(th => {
+        th.addEventListener("click", () => {
+            const name = th.closest("table").dataset.table;
+            const key = th.dataset.sort;
+            if (sortState[name].key === key) sortState[name].dir *= -1;
+            else { sortState[name].key = key; sortState[name].dir = (key === "title" || key === "kind") ? 1 : -1; }
+            if (currentData) renderNumbers();
+        });
+    });
+
+    document.getElementById("login-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        clearAlert();
+        const btn = document.getElementById("btn-login");
+        btn.disabled = true;
+        const { error } = await client.auth.signInWithPassword({
+            email: document.getElementById("login-email").value.trim().toLowerCase(),
+            password: document.getElementById("login-password").value
+        });
+        btn.disabled = false;
+        if (error) { showAlert("That email and password did not work. Please check them and try again.", "warning"); return; }
+        setRange(30);
+        await loadReport();
+    });
+
+    document.getElementById("btn-forgot-pw").addEventListener("click", async () => {
+        clearAlert();
+        const email = document.getElementById("login-email").value.trim().toLowerCase();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            showAlert("Enter your account email above first, then click Forgot password.", "warning");
+            document.getElementById("login-email").focus();
+            return;
+        }
+        const btn = document.getElementById("btn-forgot-pw");
+        btn.disabled = true;
+        const { error } = await client.auth.resetPasswordForEmail(email, {
+            redirectTo: window.location.origin + "/business/"
+        });
+        btn.disabled = false;
+        if (error) {
+            showAlert("Could not send password reset email: " + error.message, "warning");
+            return;
+        }
+        showAlert("If an account exists for " + email + ", a password reset link has been sent. Check your inbox.", "success");
+    });
+
+    document.getElementById("setpw-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        clearAlert();
+        const pw = document.getElementById("new-password").value;
+        if (pw.length < 8) { showAlert("Please use at least 8 characters.", "warning"); return; }
+        if (pw !== document.getElementById("new-password2").value) { showAlert("The two passwords do not match.", "warning"); return; }
+        const btn = document.getElementById("btn-setpw");
+        btn.disabled = true;
+        const { error } = await client.auth.updateUser({ password: pw });
+        btn.disabled = false;
+        if (error) { showAlert("Could not save your password: " + error.message, "danger"); return; }
+        history.replaceState(null, "", window.location.pathname);
+        showAlert("Your password is saved. Next time, sign in with your email and this password.", "success");
+        await loadReport();
+    });
+
+    document.getElementById("range-form").addEventListener("submit", (e) => { e.preventDefault(); loadReport(); });
+    document.querySelectorAll("[data-days]").forEach(b => b.addEventListener("click", () => { setRange(Number(b.dataset.days)); loadReport(); }));
+    document.getElementById("btn-logout").addEventListener("click", async () => {
+        await client.auth.signOut();
+        clearAlert();
+        show("login");
+    });
+
+    const updModal = document.getElementById("modal-biz-update");
+    const closeUpdModal = () => updModal && updModal.classList.remove("active");
+    let updGalleryUrls = [];
+    let updMenuSections = [];
+    let updEditingBizId = null;
+
+    function syncUpdImagePreview() {
+        const val = (document.getElementById("upd-image-url").value || "").trim();
+        const img = document.getElementById("upd-image-preview");
+        if (!img) return;
+        if (val) { img.src = val; img.style.display = "block"; }
+        else { img.removeAttribute("src"); img.style.display = "none"; }
+    }
+    function renderUpdGallery() {
+        const grid = document.getElementById("upd-gallery-grid");
+        const cnt = document.getElementById("upd-gallery-count");
+        if (cnt) cnt.textContent = `${updGalleryUrls.length} / 6`;
+        if (!grid) return;
+        grid.innerHTML = updGalleryUrls.map((src, i) => `
+            <div style="position:relative;aspect-ratio:1;border-radius:8px;overflow:hidden;border:1px solid #cbd5e1;background:#fff;">
+                <img src="${escapeHtml(src)}" alt="Gallery ${i + 1}" style="width:100%;height:100%;object-fit:cover;">
+                <button type="button" data-rm-gal="${i}" style="position:absolute;top:2px;right:2px;width:22px;height:22px;border-radius:999px;border:0;background:rgba(0,0,0,0.75);color:#fff;font-size:12px;cursor:pointer;">&times;</button>
+            </div>
+        `).join("");
+        grid.querySelectorAll("[data-rm-gal]").forEach(b => {
+            b.onclick = () => { updGalleryUrls.splice(Number(b.dataset.rmGal), 1); renderUpdGallery(); };
+        });
+    }
+    function renderUpdMenuSections() {
+        const wrap = document.getElementById("upd-menu-sections");
+        if (!wrap) return;
+        if (!updMenuSections.length) {
+            wrap.innerHTML = `<div class="muted" style="font-size:12px;">No menu sections yet. Click "+ Add Menu Section" to copy/paste a menu section (e.g. Breakfast, Dinner, Services) or add individual items.</div>`;
+            return;
+        }
+        wrap.innerHTML = updMenuSections.map((sec, sIdx) => `
+            <div style="background:#fff;border:1px solid #cbd5e1;border-radius:10px;padding:10px;">
+                <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px;">
+                    <input type="text" class="form-control" data-sec-name="${sIdx}" value="${escapeHtml(sec.name || sec.title || "")}" placeholder="Section Title (e.g. Breakfast, Appetizers, Mains)">
+                    <button type="button" class="btn btn-danger btn-sm" data-rm-sec="${sIdx}">Remove</button>
+                </div>
+                <div style="margin-bottom:8px;">
+                    <label style="display:block;font-size:12px;font-weight:700;color:#475569;margin-bottom:4px;">Quick Copy / Paste Menu Section (collapsed accordion on your public page)</label>
+                    <textarea class="form-control" rows="4" data-sec-raw="${sIdx}" placeholder="Paste items and prices straight from your menu (one per line)...">${escapeHtml(sec.raw_text || "")}</textarea>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:6px;">
+                    ${(sec.items || []).map((it, iIdx) => `
+                        <div style="display:grid;grid-template-columns:2fr 1fr 2fr auto;gap:6px;align-items:center;">
+                            <input type="text" class="form-control" data-it-name="${sIdx}:${iIdx}" value="${escapeHtml(it.name || "")}" placeholder="Item name">
+                            <input type="text" class="form-control" data-it-price="${sIdx}:${iIdx}" value="${escapeHtml(it.price || "")}" placeholder="$14.99">
+                            <input type="text" class="form-control" data-it-desc="${sIdx}:${iIdx}" value="${escapeHtml(it.description || "")}" placeholder="Short description">
+                            <button type="button" class="btn btn-secondary btn-sm" data-rm-it="${sIdx}:${iIdx}">&times;</button>
+                        </div>
+                    `).join("")}
+                </div>
+                <button type="button" class="btn btn-secondary btn-sm" style="margin-top:8px;" data-add-it="${sIdx}">+ Add Individual Item Row</button>
+            </div>
+        `).join("");
+        wrap.querySelectorAll("[data-sec-name]").forEach(el => {
+            el.oninput = () => { updMenuSections[Number(el.dataset.secName)].name = el.value; };
+        });
+        wrap.querySelectorAll("[data-sec-raw]").forEach(el => {
+            el.oninput = () => { updMenuSections[Number(el.dataset.secRaw)].raw_text = el.value; };
+        });
+        wrap.querySelectorAll("[data-rm-sec]").forEach(el => {
+            el.onclick = () => { updMenuSections.splice(Number(el.dataset.rmSec), 1); renderUpdMenuSections(); };
+        });
+        wrap.querySelectorAll("[data-add-it]").forEach(el => {
+            el.onclick = () => {
+                const s = updMenuSections[Number(el.dataset.addIt)];
+                s.items = s.items || [];
+                s.items.push({ name: "", price: "", description: "" });
+                renderUpdMenuSections();
+            };
+        });
+        wrap.querySelectorAll("[data-rm-it]").forEach(el => {
+            el.onclick = () => {
+                const [si, ii] = el.dataset.rmIt.split(":").map(Number);
+                updMenuSections[si].items.splice(ii, 1);
+                renderUpdMenuSections();
+            };
+        });
+        wrap.querySelectorAll("[data-it-name]").forEach(el => {
+            el.oninput = () => { const [si, ii] = el.dataset.itName.split(":").map(Number); updMenuSections[si].items[ii].name = el.value; };
+        });
+        wrap.querySelectorAll("[data-it-price]").forEach(el => {
+            el.oninput = () => { const [si, ii] = el.dataset.itPrice.split(":").map(Number); updMenuSections[si].items[ii].price = el.value; };
+        });
+        wrap.querySelectorAll("[data-it-desc]").forEach(el => {
+            el.oninput = () => { const [si, ii] = el.dataset.itDesc.split(":").map(Number); updMenuSections[si].items[ii].description = el.value; };
+        });
+    }
+    function compressImageFile(file, maxWidth, quality, cb) {
+        if (!file || !file.type.startsWith("image/") || file.size > 15 * 1024 * 1024) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+            const img = new Image();
+            img.onload = () => {
+                let w = img.width, h = img.height;
+                if (w > maxWidth) { h = Math.round(h * (maxWidth / w)); w = maxWidth; }
+                const canvas = document.createElement("canvas");
+                canvas.width = w; canvas.height = h;
+                canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+                let dataUrl = canvas.toDataURL("image/webp", quality);
+                if (!dataUrl.startsWith("data:image/webp")) dataUrl = canvas.toDataURL("image/jpeg", quality);
+                cb(dataUrl);
+            };
+            img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+    }
+
+    document.getElementById("btn-upd-image-pick").onclick = () => document.getElementById("upd-image-file").click();
+    document.getElementById("btn-upd-image-clear").onclick = () => { document.getElementById("upd-image-url").value = ""; syncUpdImagePreview(); };
+    document.getElementById("upd-image-url").oninput = syncUpdImagePreview;
+    document.getElementById("upd-image-file").onchange = (e) => {
+        const f = e.target.files && e.target.files[0];
+        if (f) compressImageFile(f, 400, 0.85, (url) => { document.getElementById("upd-image-url").value = url; syncUpdImagePreview(); });
+        e.target.value = "";
+    };
+    document.getElementById("btn-upd-gallery-pick").onclick = () => document.getElementById("upd-gallery-files").click();
+    document.getElementById("upd-gallery-files").onchange = (e) => {
+        const files = Array.from(e.target.files || []);
+        const rem = Math.max(0, 6 - updGalleryUrls.length);
+        files.slice(0, rem).forEach(f => compressImageFile(f, 600, 0.82, (url) => {
+            if (updGalleryUrls.length < 6) { updGalleryUrls.push(url); renderUpdGallery(); }
+        }));
+        e.target.value = "";
+    };
+    document.getElementById("btn-add-menu-section").onclick = () => {
+        updMenuSections.push({ name: "", raw_text: "", items: [] });
+        renderUpdMenuSections();
+    };
+
+    document.getElementById("btn-request-update").addEventListener("click", async () => {
+        const bizId = (currentData && currentData.business && currentData.business.id) || selectedBusinessId || null;
+        const { data, error } = await client.rpc("wg_get_my_business_profile", { business_id_input: bizId });
+        if (error || !data || !data.ok) {
+            showAlert((data && data.error) || "Select a linked business first to edit its profile.", "warning");
+            return;
+        }
+        const b = data.business || {};
+        const pend = data.pending_edit && data.pending_edit.changes ? data.pending_edit.changes : null;
+        updEditingBizId = b.id || bizId;
+        const merged = { ...b, ...(pend || {}), id: updEditingBizId };
+        if (window.WGUnifiedForm) {
+            window.WGUnifiedForm.open({
+                goal: "business",
+                mode: "edit",
+                role: "owner",
+                record: merged,
+                client,
+                onSaved: () => {
+                    showAlert("Your profile, photos & menu update was submitted for quick admin approval!", "success");
+                }
+            });
+            return;
+        }
+        document.getElementById("upd-pending-notice").style.display = pend ? "block" : "none";
+        document.getElementById("upd-location").value = merged.location || "";
+        document.getElementById("upd-community").value = merged.community || "";
+        document.getElementById("upd-phone").value = merged.phone || "";
+        document.getElementById("upd-link").value = merged.link || "";
+        document.getElementById("upd-email").value = merged.contact_email || "";
+        document.getElementById("upd-notes").value = merged.notes || "";
+        document.getElementById("upd-image-url").value = merged.image_url || "";
+        syncUpdImagePreview();
+        updGalleryUrls = Array.isArray(merged.gallery_urls) ? merged.gallery_urls.slice(0, 6) : [];
+        renderUpdGallery();
+        const mi = merged.menu_items && typeof merged.menu_items === "object" ? merged.menu_items : {};
+        const svcs = Array.isArray(mi.service_options) ? mi.service_options : [];
+        document.querySelectorAll(".upd-svc-opt").forEach(cb => { cb.checked = svcs.includes(cb.value); });
+        updMenuSections = Array.isArray(mi.sections) ? JSON.parse(JSON.stringify(mi.sections)) : [];
+        renderUpdMenuSections();
+        if (updModal) updModal.classList.add("active");
+    });
+    document.getElementById("btn-close-update").addEventListener("click", closeUpdModal);
+    document.getElementById("btn-cancel-update").addEventListener("click", closeUpdModal);
+    document.getElementById("biz-update-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById("btn-submit-update");
+        btn.disabled = true;
+        btn.textContent = "Submitting...";
+        try {
+            const svcs = Array.from(document.querySelectorAll(".upd-svc-opt:checked")).map(cb => cb.value);
+            const cleanSections = updMenuSections
+                .map(s => {
+                    const out = {
+                        name: String(s.name || s.title || "").trim(),
+                        items: (s.items || [])
+                            .map(it => ({ name: String(it.name || "").trim(), price: String(it.price || "").trim(), description: String(it.description || "").trim() }))
+                            .filter(it => it.name)
+                    };
+                    const raw = String(s.raw_text || "").trim();
+                    if (raw) out.raw_text = raw;
+                    return out;
+                })
+                .filter(s => s.name || s.raw_text || s.items.length > 0);
+            const menuObj = {};
+            if (svcs.length) menuObj.service_options = svcs;
+            if (cleanSections.length) menuObj.sections = cleanSections;
+
+            const changes = {
+                location: document.getElementById("upd-location").value.trim(),
+                community: document.getElementById("upd-community").value.trim(),
+                phone: document.getElementById("upd-phone").value.trim(),
+                link: document.getElementById("upd-link").value.trim(),
+                contact_email: document.getElementById("upd-email").value.trim().toLowerCase(),
+                notes: document.getElementById("upd-notes").value.trim(),
+                image_url: document.getElementById("upd-image-url").value.trim(),
+                gallery_urls: updGalleryUrls.slice(0, 6),
+                menu_items: menuObj
+            };
+            const { data, error } = await client.rpc("wg_submit_business_edit", {
+                changes_input: changes,
+                business_id_input: updEditingBizId
+            });
+            if (error || !data || !data.ok) {
+                throw new Error((data && data.error) || (error && error.message) || "Could not submit your update.");
+            }
+            closeUpdModal();
+            showAlert("Profile, photo & menu updates submitted! An admin will review and approve your changes shortly.", "success");
+        } catch (err) {
+            showAlert(err.message || "Could not submit update.", "danger");
+        } finally {
+            btn.disabled = false;
+            btn.textContent = "Submit for Admin Approval";
+        }
+    });
+
+    (function initJoinHamperModal() {
+        const modal = document.getElementById("modal-join-hamper");
+        const openBtn = document.getElementById("btn-join-hamper");
+        const closeBtn = document.getElementById("btn-close-hamper");
+        const cancelBtn = document.getElementById("btn-cancel-hamper");
+        const form = document.getElementById("hamper-join-form");
+        const msg = document.getElementById("hamper-join-msg");
+        if (!modal || !openBtn || !form) return;
+        const close = () => { modal.style.display = "none"; };
+        openBtn.onclick = () => {
+            if (msg) msg.style.display = "none";
+            const emailEl = document.getElementById("hj-email");
+            if (emailEl && !emailEl.value) emailEl.value = currentData?.business?.contact_email || currentData?.user?.email || "";
+            modal.style.display = "flex";
+        };
+        if (closeBtn) closeBtn.onclick = close;
+        if (cancelBtn) cancelBtn.onclick = close;
+        form.onsubmit = async (e) => {
+            e.preventDefault();
+            if (!client) return;
+            const btn = document.getElementById("btn-submit-hamper");
+            if (btn) btn.disabled = true;
+            const bizName = currentData?.business?.name || "Business Owner";
+            const title = document.getElementById("hj-title")?.value.trim() || "";
+            const details = document.getElementById("hj-details")?.value.trim() || "";
+            const email = document.getElementById("hj-email")?.value.trim() || "";
+            const { error } = await client.from("bug_reports").insert([{
+                category: "hamper_partner_request",
+                page_url: window.location.href,
+                reporter_email: email || null,
+                description: `[Welcome Hamper Partner Request]\nBusiness: ${bizName}\nOffer Title: ${title}\nDetails/Terms: ${details || "None"}`,
+                status: "new"
+            }]);
+            if (btn) btn.disabled = false;
+            if (msg) {
+                msg.style.display = "block";
+                if (error) {
+                    msg.style.background = "#fef2f2";
+                    msg.style.color = "#991b1b";
+                    msg.textContent = "Could not submit request: " + error.message;
+                } else {
+                    msg.style.background = "#ecfdf5";
+                    msg.style.color = "#065f46";
+                    msg.textContent = "Submitted! Admin will review your Welcome Hamper coupon offer and reach out shortly.";
+                    form.reset();
+                }
+            }
+        };
+    })();
+
+    window.addEventListener("DOMContentLoaded", async () => {
+        if (!window.GeorginaStore || !window.GeorginaStore.isSupabaseConfigured()) {
+            showAlert("The service is not available right now. Please try again later.", "warning");
+            return;
+        }
+        client = window.GeorginaStore.getClient();
+        setRange(30);
+        setViewMode("numbers");
+        const { data: { session } } = await client.auth.getSession();
+        if (window.location.hash && (arrivedToSetPassword || linkError)) {
+            history.replaceState(null, "", window.location.pathname);
+        }
+        if (linkError) {
+            history.replaceState(null, "", window.location.pathname);
+            show("login");
+            showAlert("That link has expired or was already used. Ask Your Community to send a new invite: contact@yourdomain.ca", "warning");
+        } else if (session && session.user && arrivedToSetPassword) {
+            show("setpw");
+        } else if (session && session.user) {
+            await loadReport();
+        } else {
+            show("login");
+        }
+    });
+</script>
+</body>
+</html>

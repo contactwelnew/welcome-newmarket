@@ -1,0 +1,51 @@
+{
+  "siteName": "Welcome Newmarket",
+  "domain": "welcomenewmarket.ca",
+  "municipality": "Newmarket",
+  "region": "Ontario, Canada",
+  "contactEmail": "contact@welcomenewmarket.ca",
+  "ga4Id": "GTM-N95G5Q2Z",
+  "geo": {
+    "lat": 44.0592,
+    "lng": -79.4613,
+    "radiusMeters": 16000
+  },
+  "communities": [
+    "Downtown Newmarket / Main Street",
+    "Armitage",
+    "Bristol-London",
+    "Glenway",
+    "Gorham-College Manor",
+    "Huron Heights",
+    "Stonehaven-Wyndham",
+    "Woodland Hill"
+  ],
+  "outOfAreaTowns": [
+    "aurora",
+    "east gwillimbury",
+    "bradford",
+    "holland landing",
+    "sharon",
+    "queensville",
+    "keswick",
+    "georgina",
+    "mount albert",
+    "uxbridge",
+    "richmond hill",
+    "king city"
+  ],
+  "sweepPlazas": [
+    "17600 Yonge St, Newmarket (Upper Canada Mall)",
+    "Main St S & Davis Dr, Newmarket",
+    "16655 Yonge St, Newmarket",
+    "1111 Davis Dr, Newmarket",
+    "17725 Yonge St, Newmarket",
+    "130 Davis Dr, Newmarket"
+  ],
+  "brand": {
+    "logoSvg": "/welnew-logo350.svg",
+    "watermarkPng": "/wg-watermark.png",
+    "placeholderPng": "/favicon-500x500.png",
+    "ogImageJpg": "/og-welnew.jpg"
+  }
+}

@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Site Modules &amp; Maintenance &bull; Staff Admin</title>
+    <link rel="icon" type="image/png" href="/favicon-500x500.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/staff/assets/styles.css?v=73.1">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="/shared/config.js?v=73.1"></script>
+</head>
+<body class="bg-slate-50 text-slate-900">
+    <header class="site-header">
+        <div class="site-header-inner">
+            <div class="site-header-brand">
+                <a href="/">
+                    <img src="/welnew-logo350.svg" alt="WelcomeNewmarket.ca" class="site-header-logo" onerror="this.onerror=null; this.src='/favicon-500x500.png';">
+                </a>
+            </div>
+            <nav class="site-header-nav" id="unverified-nav-links">
+                <div class="drawer-header-mobile">
+                    <a href="/">
+                        <img src="/welnew-logo350.svg" alt="WelcomeNewmarket.ca" style="height: 32px; width: auto;" onerror="this.onerror=null; this.src='/favicon-500x500.png';">
+                    </a>
+                    <button type="button" class="drawer-close-btn" onclick="if(window.toggleNavDrawer)toggleNavDrawer(false)" aria-label="Close menu">&times;</button>
+                </div>
+                <a href="/" class="nav-link" onclick="if(window.toggleNavDrawer)toggleNavDrawer(false)">Home</a>
+                <a href="/events" class="nav-link" onclick="if(window.toggleNavDrawer)toggleNavDrawer(false)">Events</a>
+                <a href="/dining" class="nav-link" onclick="if(window.toggleNavDrawer)toggleNavDrawer(false)">Dining</a>
+                <a href="/sales" class="nav-link" onclick="if(window.toggleNavDrawer)toggleNavDrawer(false)">Sales</a>
+                <a href="/directory" class="nav-link" onclick="if(window.toggleNavDrawer)toggleNavDrawer(false)">Businesses</a>
+                <a href="/weather" class="nav-link" onclick="if(window.toggleNavDrawer)toggleNavDrawer(false)">&#9728;&#65039; Weather</a>
+                <a href="/hamper/" class="nav-link" onclick="if(window.toggleNavDrawer)toggleNavDrawer(false)">Hamper</a>
+                <a href="/news/newsroom.html" class="nav-link" onclick="if(window.toggleNavDrawer)toggleNavDrawer(false)">News</a>
+                <div class="site-header-auth">
+                    <a href="/staff/login.html" class="nav-login-btn" id="nav-login-btn" onclick="if(window.toggleNavDrawer)toggleNavDrawer(false)">Login</a>
+                    <span id="user-badge" style="display: none; padding: 6px 14px; border-radius: 9999px; background: #eff6ff; color: #1e3a8a; font-size: 12px; font-weight: 800; border: 1px solid #bfdbfe;"></span>
+                    <button type="button" id="btn-logout" style="display: none; padding: 7px 18px; border-radius: 8px; background: #e11d48; color: #ffffff; font-size: 12px; font-weight: 800; border: none; cursor: pointer;" onclick="if(window.toggleNavDrawer)toggleNavDrawer(false)">Log Out</button>
+                </div>
+            </nav>
+            <button type="button" class="mobile-nav-toggle-btn" id="btn-mobile-nav" onclick="if(window.toggleNavDrawer)toggleNavDrawer()" aria-label="Toggle Menu">&#9776;</button>
+        </div>
+    </header>
+    <div id="nav-backdrop" class="nav-backdrop" onclick="if(window.toggleNavDrawer)toggleNavDrawer(false)"></div>
+
+    <main class="max-w-5xl mx-auto px-4 py-8">
+        <div class="mb-6">
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Site Modules &amp; Maintenance Mode</h1>
+            <p class="text-base text-slate-600 mt-1">
+                Control which feature modules are active on the public and admin sites, or lock the public site behind the Maintenance Page while building.
+            </p>
+        </div>
+
+        <div id="modules-alert" class="hidden mb-6 p-4 rounded-xl border text-base font-medium"></div>
+
+        <!-- Maintenance Mode Card -->
+        <section class="bg-white border border-slate-200 rounded-2xl p-6 mb-6 shadow-sm">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                <div>
+                    <h2 class="text-xl font-bold text-slate-900">Maintenance Mode Gate</h2>
+                    <p class="text-base text-slate-600 mt-1">
+                        When <strong>ON</strong>, public visitors see the Under Construction page. Authenticated admins (via Email Magic Link) can still preview the site and use <code>/staff/</code>.
+                    </p>
+                </div>
+                <label class="inline-flex items-center gap-3 cursor-pointer select-none min-h-[44px]">
+                    <input type="checkbox" id="toggle-maintenance" class="w-6 h-6 accent-blue-700" checked>
+                    <span id="maintenance-status-label" class="text-base font-bold text-amber-700">ON (Site Hidden)</span>
+                </label>
+            </div>
+            <div class="mt-4">
+                <label for="maintenance-message" class="block text-base font-semibold text-slate-700 mb-1">Public Maintenance Message</label>
+                <input type="text" id="maintenance-message" class="w-full min-h-[44px] px-3 py-2 border border-slate-300 rounded-xl text-base" value="We are building something great for our community. Check back soon!">
+            </div>
+        </section>
+
+        <!-- Starter Presets -->
+        <section class="bg-white border border-slate-200 rounded-2xl p-6 mb-6 shadow-sm">
+            <h2 class="text-xl font-bold text-slate-900 mb-1">Quick Launch Presets</h2>
+            <p class="text-base text-slate-600 mb-4">Apply a preset to enable a structured group of modules in one click, then fine-tune below.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <button type="button" onclick="applyPreset('starter')" class="min-h-[44px] px-4 py-3 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-left">
+                    <div class="font-bold text-base text-slate-900">Starter</div>
+                    <div class="text-sm text-slate-600">Core + Directory only</div>
+                </button>
+                <button type="button" onclick="applyPreset('growth')" class="min-h-[44px] px-4 py-3 rounded-xl border border-blue-200 bg-blue-50 hover:bg-blue-100 text-left">
+                    <div class="font-bold text-base text-blue-900">Community Growth</div>
+                    <div class="text-sm text-blue-800">+ Events, Dining, Sales, Weather</div>
+                </button>
+                <button type="button" onclick="applyPreset('full')" class="min-h-[44px] px-4 py-3 rounded-xl border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-left">
+                    <div class="font-bold text-base text-emerald-900">Full Platform</div>
+                    <div class="text-sm text-emerald-800">All 10 modules enabled</div>
+                </button>
+            </div>
+        </section>
+
+        <!-- Individual Modules -->
+        <section class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+                <div>
+                    <h2 class="text-xl font-bold text-slate-900">Feature Modules</h2>
+                    <p class="text-base text-slate-600">Core Foundation (Home, Directory, Contact, Privacy, Terms) is always ON.</p>
+                </div>
+                <button type="button" id="btn-save-modules" onclick="saveModules()" class="min-h-[44px] px-5 py-2.5 rounded-xl bg-blue-700 text-white text-base font-bold hover:bg-blue-800">
+                    Save Module Settings
+                </button>
+            </div>
+            <div id="modules-save-status" class="hidden mb-4 p-4 rounded-xl border text-base"></div>
+            <div id="modules-list" class="divide-y divide-slate-200"></div>
+        </section>
+    </main>
+
+    <script>
+        const MODULES = [
+            { key: "events", label: "1. Events & Weekend Planner", desc: "Events calendar, featured events, weekend planner, and event submissions.", keys: [], defaultUrl: "/events" },
+            { key: "dining", label: "2. Dining & Menus", desc: "Restaurant directory, menus, and dining special submissions.", keys: [], defaultUrl: "/dining" },
+            { key: "sales", label: "3. Local Sales & Offers", desc: "Local retail deals, all offers feed, and sale submissions.", keys: [], defaultUrl: "/sales" },
+            { key: "perks", label: "4. Welcome Perks & Merchant Wallet", desc: "Welcome Hamper, claim benefits, digital wallet, and merchant redemption.", keys: ["Brevo API Key"], defaultUrl: "/hamper/" },
+            { key: "newsletter", label: "5. Newsletter & Pressroom", desc: "Newsletter signup, archive, 90-day newsroom, press releases, and corrections.", keys: ["Brevo API Key", "Anthropic API Key (optional)"], defaultUrl: "/news/newsroom.html" },
+            { key: "ai_assistant", label: "6. AI Assistant & Resident Discovery", desc: "Floating community chat assistant, resident discovery, and knowledge base.", keys: ["Anthropic API Key"], defaultUrl: "/discovery" },
+            { key: "community_maps", label: "7. Community Maps", desc: "Interactive community maps (Holiday Lights, Yard Sales, Trails) + admin moderation.", keys: ["CM_HASH_SALT"], defaultUrl: "/christmas-lights" },
+            { key: "advertising", label: "8. Self-Serve Advertising", desc: "Stripe ad checkout, search sponsors, gallery ads, newsletter inserts, and click reports.", keys: ["Stripe Keys & Webhook"], defaultUrl: "/advertise" },
+            { key: "content_acquisition", label: "9. Content Acquisition & Social", desc: "Admin Lead Hunter, Snap & Read OCR, URL import, and Facebook auto-posting.", keys: ["Google Places API Key", "Gemini API Key", "Facebook Token (optional)"], defaultUrl: "/staff/lead-hunter.html" },
+            { key: "weather", label: "10. Community Weather", desc: "Local multi-spot weather page and forecast widget.", keys: ["OpenWeatherMap API Key"], defaultUrl: "/weather" }
+        ];
+
+        const PRESETS = {
+            starter: [],
+            growth: ["events", "dining", "sales", "weather"],
+            full: MODULES.map((m) => m.key)
+        };
+
+        const state = { maintenance_mode: true };
+        const lastSavedState = { maintenance_mode: true };
+        const moduleConfigs = {};
+        MODULES.forEach((m) => { state[m.key] = false; lastSavedState[m.key] = false; });
+
+        function showAlert(msg, ok = true, htmlContent = null) {
+            const topEl = document.getElementById("modules-alert");
+            const statusEl = document.getElementById("modules-save-status");
+            const cls = "mb-4 p-4 rounded-xl border text-base font-medium " + (ok ? "bg-emerald-50 border-emerald-200 text-emerald-900" : "bg-amber-50 border-amber-200 text-amber-900");
+            if (htmlContent) {
+                if (topEl) topEl.classList.add("hidden");
+                if (statusEl) {
+                    statusEl.className = cls;
+                    statusEl.innerHTML = htmlContent;
+                    statusEl.classList.remove("hidden");
+                }
+                return;
+            }
+            if (topEl) {
+                topEl.className = cls;
+                topEl.textContent = msg;
+                topEl.classList.remove("hidden");
+            }
+        }
+
+        function renderModules() {
+            const maint = document.getElementById("toggle-maintenance");
+            const lbl = document.getElementById("maintenance-status-label");
+            maint.checked = Boolean(state.maintenance_mode);
+            lbl.textContent = maint.checked ? "ON (Site Hidden)" : "OFF (Public Live)";
+            lbl.className = "text-base font-bold " + (maint.checked ? "text-amber-700" : "text-emerald-700");
+
+            const container = document.getElementById("modules-list");
+            container.innerHTML = MODULES.map((m) => {
+                const isEnabled = Boolean(state[m.key]);
+                const checked = isEnabled ? "checked" : "";
+                const keysHtml = m.keys.length
+                    ? `<div class="text-sm text-slate-500 mt-1"><strong>Requires:</strong> ${m.keys.join(", ")}</div>`
+                    : `<div class="text-sm text-emerald-700 mt-1">No extra third-party keys required.</div>`;
+                const linkHtml = isEnabled && m.defaultUrl
+                    ? `<a href="${m.defaultUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-xl bg-blue-50 border border-blue-200 text-blue-800 text-base font-bold hover:bg-blue-100 whitespace-nowrap">Open Page &rarr;</a>`
+                    : "";
+                return `
+                    <div class="py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                        <div>
+                            <div class="text-base font-bold text-slate-900">${m.label}</div>
+                            <div class="text-base text-slate-600">${m.desc}</div>
+                            ${keysHtml}
+                        </div>
+                        <div class="flex items-center gap-3 shrink-0">
+                            ${linkHtml}
+                            <label class="inline-flex items-center gap-2 cursor-pointer min-h-[44px] shrink-0">
+                                <input type="checkbox" data-mod="${m.key}" ${checked} onchange="state['${m.key}']=this.checked; renderModules();" class="w-6 h-6 accent-blue-700">
+                                <span class="text-base font-semibold text-slate-800">Enabled</span>
+                            </label>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        window.applyPreset = function (presetKey) {
+            const enabled = PRESETS[presetKey] || [];
+            MODULES.forEach((m) => { state[m.key] = enabled.includes(m.key); });
+            renderModules();
+            showAlert("Preset '" + presetKey + "' applied in editor. Click 'Save Module Settings' to publish.", true);
+        };
+
+        document.getElementById("toggle-maintenance").addEventListener("change", (e) => {
+            state.maintenance_mode = e.target.checked;
+            renderModules();
+        });
+
+        window.saveModules = async function () {
+            const client = window.GeorginaStore && window.GeorginaStore.getClient();
+            if (!client) {
+                showAlert("Supabase is not configured yet. Update website/shared/config.js first.", false);
+                return;
+            }
+            const btn = document.getElementById("btn-save-modules");
+            btn.disabled = true;
+            btn.textContent = "Saving...";
+            try {
+                const { data: { session } } = await client.auth.getSession();
+                if (!session?.user) {
+                    window.location.href = "/staff/login.html?redirect=/staff/modules.html";
+                    return;
+                }
+                const msg = document.getElementById("maintenance-message").value.trim();
+                const rows = [
+                    {
+                        module_key: "maintenance_mode",
+                        enabled: Boolean(state.maintenance_mode),
+                        config: { message: msg },
+                        updated_at: new Date().toISOString(),
+                        updated_by: session.user.id
+                    },
+                    ...MODULES.map((m) => ({
+                        module_key: m.key,
+                        enabled: Boolean(state[m.key]),
+                        config: moduleConfigs[m.key] || {},
+                        updated_at: new Date().toISOString(),
+                        updated_by: session.user.id
+                    }))
+                ];
+                const { error } = await client.from("site_modules").upsert(rows, { onConflict: "module_key" });
+                if (error) throw error;
+                try { localStorage.setItem("wg_site_modules_v1", JSON.stringify(state)); } catch (_) {}
+
+                const enabledList = MODULES.filter((m) => Boolean(state[m.key])).map((m) => m.label);
+                const disabledList = MODULES.filter((m) => !Boolean(state[m.key])).map((m) => m.label);
+                const newlyEnabled = MODULES.filter((m) => Boolean(state[m.key]) && !Boolean(lastSavedState[m.key])).map((m) => m.label);
+                const newlyDisabled = MODULES.filter((m) => !Boolean(state[m.key]) && Boolean(lastSavedState[m.key])).map((m) => m.label);
+
+                lastSavedState.maintenance_mode = Boolean(state.maintenance_mode);
+                MODULES.forEach((m) => { lastSavedState[m.key] = Boolean(state[m.key]); });
+
+                const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+                const summaryHtml = `
+                    <div class="font-bold mb-1">Module settings saved! Public and admin menus will update immediately.</div>
+                    <div class="text-sm space-y-1">
+                        <div><strong>Maintenance Mode:</strong> ${state.maintenance_mode ? "ON (Site Hidden)" : "OFF (Public Live)"}</div>
+                        ${newlyEnabled.length ? `<div><strong>Newly Enabled:</strong> ${esc(newlyEnabled.join(", "))}</div>` : ""}
+                        ${newlyDisabled.length ? `<div><strong>Newly Disabled:</strong> ${esc(newlyDisabled.join(", "))}</div>` : ""}
+                        <div><strong>All Enabled (${enabledList.length}):</strong> ${enabledList.length ? esc(enabledList.join(", ")) : "None (Core Foundation only)"}</div>
+                        <div><strong>All Disabled (${disabledList.length}):</strong> ${disabledList.length ? esc(disabledList.join(", ")) : "None"}</div>
+                    </div>
+                `;
+                showAlert("Module settings saved!", true, summaryHtml);
+            } catch (err) {
+                showAlert("Could not save: " + (err.message || err), false);
+            } finally {
+                btn.disabled = false;
+                btn.textContent = "Save Module Settings";
+            }
+        };
+
+        async function init() {
+            renderModules();
+            const client = window.GeorginaStore && window.GeorginaStore.getClient();
+            if (!client) return;
+            const { data: { session } } = await client.auth.getSession();
+            if (!session?.user) {
+                window.location.href = "/staff/login.html?redirect=/staff/modules.html";
+                return;
+            }
+            const { data: prof } = await client
+                .from("user_profiles")
+                .select("role, active")
+                .eq("id", session.user.id)
+                .maybeSingle();
+            const role = String(prof?.role || "").toLowerCase().trim();
+            const isStaffRole = prof?.active === true && ["super_admin", "second_admin", "admin", "content_admin", "viewer"].includes(role);
+            if (!isStaffRole) {
+                window.location.href = "/staff/login.html?redirect=/staff/modules.html";
+                return;
+            }
+            const { data, error } = await client.from("site_modules").select("module_key, enabled, config");
+            if (!error && Array.isArray(data)) {
+                data.forEach((row) => {
+                    state[row.module_key] = Boolean(row.enabled);
+                    lastSavedState[row.module_key] = Boolean(row.enabled);
+                    if (row.config && typeof row.config === "object") {
+                        moduleConfigs[row.module_key] = row.config;
+                    }
+                    if (row.module_key === "maintenance_mode" && row.config && row.config.message) {
+                        document.getElementById("maintenance-message").value = row.config.message;
+                    }
+                });
+                renderModules();
+            }
+        }
+        init();
+    </script>
+</body>
+</html>

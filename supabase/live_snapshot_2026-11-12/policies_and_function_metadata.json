@@ -1,0 +1,741 @@
+{
+    "tables": [
+        {
+            "table": "activity_logs",
+            "rls_on": true,
+            "policies": [
+                {
+                    "cmd": "SELECT",
+                    "name": "Staff can view activity logs",
+                    "check": null,
+                    "roles": "{authenticated}",
+                    "using": "is_staff()"
+                },
+                {
+                    "cmd": "INSERT",
+                    "name": "Staff can insert activity logs",
+                    "check": "is_staff()",
+                    "roles": "{authenticated}",
+                    "using": null
+                },
+                {
+                    "cmd": "UPDATE",
+                    "name": "Admins or author can update activity logs",
+                    "check": null,
+                    "roles": "{authenticated}",
+                    "using": "(is_admin() OR (user_id = auth.uid()))"
+                },
+                {
+                    "cmd": "DELETE",
+                    "name": "Admins or author can delete activity logs",
+                    "check": null,
+                    "roles": "{authenticated}",
+                    "using": "(is_admin() OR (user_id = auth.uid()))"
+                }
+            ]
+        },
+        {
+            "table": "claims",
+            "rls_on": true,
+            "policies": [
+                {
+                    "cmd": "UPDATE",
+                    "name": "Staff can update claims",
+                    "check": "is_staff()",
+                    "roles": "{authenticated}",
+                    "using": "is_staff()"
+                },
+                {
+                    "cmd": "DELETE",
+                    "name": "Admins can delete claims",
+                    "check": null,
+                    "roles": "{authenticated}",
+                    "using": "is_admin()"
+                },
+                {
+                    "cmd": "SELECT",
+                    "name": "Only staff can view claims",
+                    "check": null,
+                    "roles": "{authenticated}",
+                    "using": "is_staff()"
+                },
+                {
+                    "cmd": "INSERT",
+                    "name": "Public can submit new claims",
+                    "check": "(((COALESCE(status, 'New'::text) = 'New'::text) AND (assigned_to IS NULL)) OR is_staff())",
+                    "roles": "{public}",
+                    "using": null
+                },
+                {
+                    "cmd": "SELECT",
+                    "name": "Allow public select on claims",
+                    "check": null,
+                    "roles": "{anon,authenticated}",
+                    "using": "true"
+                }
+            ]
+        },
+        {
+            "table": "coupons",
+            "rls_on": true,
+            "policies": [
+                {
+                    "cmd": "ALL",
+                    "name": "Coupons viewable by all",
+                    "check": "true",
+                    "roles": "{anon,authenticated}",
+                    "using": "true"
+                }
+            ]
+        },
+        {
+            "table": "directory_listings",
+            "rls_on": true,
+            "policies": [
+                {
+                    "cmd": "SELECT",
+                    "name": "Public read approved directory listings",
+                    "check": null,
+                    "roles": "{public}",
+                    "using": "(status = 'approved'::text)"
+                },
+                {
+                    "cmd": "ALL",
+                    "name": "Full access to directory listings",
+                    "check": "true",
+                    "roles": "{public}",
+                    "using": "true"
+                }
+            ]
+        },
+        {
+            "table": "link_clicks",
+            "rls_on": true,
+            "policies": [
+                {
+                    "cmd": "INSERT",
+                    "name": "Public can log link clicks",
+                    "check": "true",
+                    "roles": "{public}",
+                    "using": null
+                },
+                {
+                    "cmd": "SELECT",
+                    "name": "Staff can read click analytics",
+                    "check": null,
+                    "roles": "{public}",
+                    "using": "(is_admin() OR is_staff())"
+                }
+            ]
+        },
+        {
+            "table": "newsletter_archive",
+            "rls_on": true,
+            "policies": [
+                {
+                    "cmd": "SELECT",
+                    "name": "Public can view newsletter archive",
+                    "check": null,
+                    "roles": "{public}",
+                    "using": "true"
+                },
+                {
+                    "cmd": "ALL",
+                    "name": "Authenticated users can manage newsletter archive",
+                    "check": null,
+                    "roles": "{public}",
+                    "using": "(auth.role() = 'authenticated'::text)"
+                }
+            ]
+        },
+        {
+            "table": "newsletter_editions",
+            "rls_on": true,
+            "policies": [
+                {
+                    "cmd": "SELECT",
+                    "name": "Public can read latest newsletter editions",
+                    "check": null,
+                    "roles": "{public}",
+                    "using": "true"
+                },
+                {
+                    "cmd": "ALL",
+                    "name": "Admins can upsert latest newsletter editions",
+                    "check": null,
+                    "roles": "{public}",
+                    "using": "is_admin()"
+                }
+            ]
+        },
+        {
+            "table": "newsletter_settings",
+            "rls_on": true,
+            "policies": [
+                {
+                    "cmd": "ALL",
+                    "name": "Admins and staff can manage newsletter settings",
+                    "check": "(is_admin() OR is_staff())",
+                    "roles": "{public}",
+                    "using": "(is_admin() OR is_staff())"
+                },
+                {
+                    "cmd": "SELECT",
+                    "name": "Public can read public newsletter settings",
+                    "check": null,
+                    "roles": "{public}",
+                    "using": "(setting_key !~~ 'crawl_audit_%'::text)"
+                },
+                {
+                    "cmd": "SELECT",
+                    "name": "Staff can read crawl audit settings",
+                    "check": null,
+                    "roles": "{public}",
+                    "using": "((setting_key ~~ 'crawl_audit_%'::text) AND (is_admin() OR is_staff()))"
+                }
+            ]
+        },
+        {
+            "table": "newsletter_subscribers",
+            "rls_on": true,
+            "policies": [
+                {
+                    "cmd": "UPDATE",
+                    "name": "Admins can update subscribers",
+                    "check": null,
+                    "roles": "{public}",
+                    "using": "is_admin()"
+                },
+                {
+                    "cmd": "INSERT",
+                    "name": "Public can subscribe to newsletter",
+                    "check": "true",
+                    "roles": "{public}",
+                    "using": null
+                },
+                {
+                    "cmd": "SELECT",
+                    "name": "Admins and staff can view subscribers",
+                    "check": null,
+                    "roles": "{public}",
+                    "using": "(is_admin() OR is_staff())"
+                }
+            ]
+        },
+        {
+            "table": "partners",
+            "rls_on": true,
+            "policies": [
+                {
+                    "cmd": "DELETE",
+                    "name": "Admins can delete partners",
+                    "check": null,
+                    "roles": "{authenticated}",
+                    "using": "is_admin()"
+                },
+                {
+                    "cmd": "SELECT",
+                    "name": "Public can view approved partners or staff can view all",
+                    "check": null,
+                    "roles": "{public}",
+                    "using": "((status = ANY (ARRAY['Approved'::text, 'is_example'::text])) OR is_staff())"
+                },
+                {
+                    "cmd": "INSERT",
+                    "name": "Public can submit pending partners or admin can insert any",
+                    "check": "(((status = 'Submitted'::text) AND (assigned_to IS NULL)) OR is_admin())",
+                    "roles": "{public}",
+                    "using": null
+                },
+                {
+                    "cmd": "UPDATE",
+                    "name": "Staff can update partners",
+                    "check": "is_staff()",
+                    "roles": "{authenticated}",
+                    "using": "is_staff()"
+                },
+                {
+                    "cmd": "SELECT",
+                    "name": "Allow public select",
+                    "check": null,
+                    "roles": "{public}",
+                    "using": "true"
+                }
+            ]
+        },
+        {
+            "table": "presentation_tokens",
+            "rls_on": true,
+            "policies": [
+                {
+                    "cmd": "ALL",
+                    "name": "Tokens viewable by all",
+                    "check": "true",
+                    "roles": "{anon,authenticated}",
+                    "using": "true"
+                }
+            ]
+        },
+        {
+            "table": "press_articles",
+            "rls_on": true,
+            "policies": [
+                {
+                    "cmd": "SELECT",
+                    "name": "Public can view published press articles",
+                    "check": null,
+                    "roles": "{public}",
+                    "using": "(status = 'published'::text)"
+                },
+                {
+                    "cmd": "ALL",
+                    "name": "Authenticated users can manage press articles",
+                    "check": null,
+                    "roles": "{public}",
+                    "using": "(auth.role() = 'authenticated'::text)"
+                }
+            ]
+        },
+        {
+            "table": "redemptions",
+            "rls_on": true,
+            "policies": [
+                {
+                    "cmd": "ALL",
+                    "name": "Redemptions viewable by all",
+                    "check": "true",
+                    "roles": "{anon,authenticated}",
+                    "using": "true"
+                }
+            ]
+        },
+        {
+            "table": "scraped_url_blacklist",
+            "rls_on": true,
+            "policies": [
+                {
+                    "cmd": "SELECT",
+                    "name": "Public and pipeline can read url blacklist",
+                    "check": null,
+                    "roles": "{public}",
+                    "using": "true"
+                },
+                {
+                    "cmd": "ALL",
+                    "name": "Admins and staff can manage url blacklist",
+                    "check": "(is_admin() OR is_staff())",
+                    "roles": "{public}",
+                    "using": "(is_admin() OR is_staff())"
+                }
+            ]
+        },
+        {
+            "table": "user_profiles",
+            "rls_on": true,
+            "policies": [
+                {
+                    "cmd": "DELETE",
+                    "name": "Admins can delete profiles",
+                    "check": null,
+                    "roles": "{authenticated}",
+                    "using": "is_admin()"
+                },
+                {
+                    "cmd": "SELECT",
+                    "name": "Staff can view all profiles",
+                    "check": null,
+                    "roles": "{authenticated}",
+                    "using": "(is_staff() OR (auth.uid() = id))"
+                },
+                {
+                    "cmd": "INSERT",
+                    "name": "Admins can insert profiles",
+                    "check": "is_admin()",
+                    "roles": "{authenticated}",
+                    "using": null
+                },
+                {
+                    "cmd": "UPDATE",
+                    "name": "Admins can update profiles",
+                    "check": "is_admin()",
+                    "roles": "{authenticated}",
+                    "using": "is_admin()"
+                }
+            ]
+        },
+        {
+            "table": "vendor_events",
+            "rls_on": true,
+            "policies": [
+                {
+                    "cmd": "INSERT",
+                    "name": "Public can submit pending community listings",
+                    "check": "(status = 'pending'::text)",
+                    "roles": "{public}",
+                    "using": null
+                },
+                {
+                    "cmd": "INSERT",
+                    "name": "Allow crawler automated sync to vendor_events",
+                    "check": "((submitter_email = 'crawler@yourdomain.ca'::text) OR (auth.role() = 'authenticated'::text) OR is_admin())",
+                    "roles": "{public}",
+                    "using": null
+                },
+                {
+                    "cmd": "SELECT",
+                    "name": "Read approved events or own events or staff",
+                    "check": null,
+                    "roles": "{public}",
+                    "using": "((status = 'approved'::text) OR (auth.uid() = vendor_id) OR ((submitter_email IS NOT NULL) AND (lower(submitter_email) = lower((auth.jwt() ->> 'email'::text)))) OR is_admin() OR is_staff())"
+                },
+                {
+                    "cmd": "UPDATE",
+                    "name": "Submitters or admins can update pending event",
+                    "check": "(is_admin() OR is_staff() OR ((status = 'pending'::text) AND ((auth.uid() = vendor_id) OR ((submitter_email IS NOT NULL) AND (lower(submitter_email) = lower((auth.jwt() ->> 'email'::text)))))))",
+                    "roles": "{public}",
+                    "using": "(is_admin() OR is_staff() OR ((status = 'pending'::text) AND ((auth.uid() = vendor_id) OR ((submitter_email IS NOT NULL) AND (lower(submitter_email) = lower((auth.jwt() ->> 'email'::text)))))))"
+                },
+                {
+                    "cmd": "INSERT",
+                    "name": "Authenticated vendors can submit events",
+                    "check": "((auth.role() = 'authenticated'::text) AND ((status = 'pending'::text) OR is_admin()))",
+                    "roles": "{public}",
+                    "using": null
+                },
+                {
+                    "cmd": "DELETE",
+                    "name": "Admins or owner can delete event",
+                    "check": null,
+                    "roles": "{public}",
+                    "using": "(is_admin() OR (auth.uid() = vendor_id))"
+                }
+            ]
+        },
+        {
+            "table": "vendor_profiles",
+            "rls_on": true,
+            "policies": [
+                {
+                    "cmd": "SELECT",
+                    "name": "Users can view own vendor profile or admins view all",
+                    "check": null,
+                    "roles": "{public}",
+                    "using": "((auth.uid() = id) OR is_admin() OR is_staff())"
+                },
+                {
+                    "cmd": "INSERT",
+                    "name": "Users can insert own vendor profile",
+                    "check": "((auth.uid() = id) OR is_admin())",
+                    "roles": "{public}",
+                    "using": null
+                },
+                {
+                    "cmd": "UPDATE",
+                    "name": "Users can update own vendor profile or admins update all",
+                    "check": null,
+                    "roles": "{public}",
+                    "using": "((auth.uid() = id) OR is_admin())"
+                }
+            ]
+        },
+        {
+            "table": "vendor_scrape_sources",
+            "rls_on": true,
+            "policies": [
+                {
+                    "cmd": "SELECT",
+                    "name": "Read approved scrape URLs or own or staff",
+                    "check": null,
+                    "roles": "{public}",
+                    "using": "((status = 'approved'::text) OR (auth.uid() = vendor_id) OR is_admin() OR is_staff())"
+                },
+                {
+                    "cmd": "INSERT",
+                    "name": "Authenticated vendors can submit scrape URLs",
+                    "check": "((auth.role() = 'authenticated'::text) AND ((status = 'pending'::text) OR is_admin()))",
+                    "roles": "{public}",
+                    "using": null
+                },
+                {
+                    "cmd": "UPDATE",
+                    "name": "Admins can update scrape URLs",
+                    "check": null,
+                    "roles": "{public}",
+                    "using": "is_admin()"
+                },
+                {
+                    "cmd": "DELETE",
+                    "name": "Admins or owner can delete scrape URLs",
+                    "check": null,
+                    "roles": "{public}",
+                    "using": "(is_admin() OR (auth.uid() = vendor_id))"
+                }
+            ]
+        },
+        {
+            "table": "wallets",
+            "rls_on": true,
+            "policies": [
+                {
+                    "cmd": "ALL",
+                    "name": "Wallets are viewable by owner or admin",
+                    "check": "true",
+                    "roles": "{anon,authenticated}",
+                    "using": "true"
+                }
+            ]
+        }
+    ],
+    "is_admin": "\n    select exists (\n        select 1\n        from public.user_profiles\n        where id = auth.uid()\n          and role = 'admin'\n          and active = true\n    );\n",
+    "is_staff": "\n      SELECT EXISTS (\n        SELECT 1 FROM public.user_profiles\n        WHERE id = auth.uid() AND active = true\n      );\n    ",
+    "functions": [
+        {
+            "fn": "admin_authorize_claim_and_issue_wallet",
+            "args": "target_claim_id uuid, admin_id text",
+            "definer": true,
+            "uses_auth": false,
+            "anon_can_run": true,
+            "checks_admin": false
+        },
+        {
+            "fn": "admin_confirm_new_user",
+            "args": "target_user_id uuid, target_email text, target_name text, target_role text",
+            "definer": true,
+            "uses_auth": false,
+            "anon_can_run": true,
+            "checks_admin": true
+        },
+        {
+            "fn": "admin_delete_event",
+            "args": "event_id_input uuid",
+            "definer": true,
+            "uses_auth": false,
+            "anon_can_run": true,
+            "checks_admin": false
+        },
+        {
+            "fn": "admin_set_event_status",
+            "args": "event_id_input uuid, status_input text, image_url_input text",
+            "definer": true,
+            "uses_auth": false,
+            "anon_can_run": true,
+            "checks_admin": false
+        },
+        {
+            "fn": "confirm_claim_email",
+            "args": "target_token text",
+            "definer": true,
+            "uses_auth": false,
+            "anon_can_run": true,
+            "checks_admin": false
+        },
+        {
+            "fn": "confirm_newsletter_subscriber",
+            "args": "token_input text",
+            "definer": true,
+            "uses_auth": false,
+            "anon_can_run": true,
+            "checks_admin": false
+        },
+        {
+            "fn": "delete_my_scrape",
+            "args": "id_input uuid, email_input text",
+            "definer": true,
+            "uses_auth": false,
+            "anon_can_run": true,
+            "checks_admin": false
+        },
+        {
+            "fn": "delete_my_submission",
+            "args": "id_input uuid, email_input text",
+            "definer": true,
+            "uses_auth": false,
+            "anon_can_run": true,
+            "checks_admin": false
+        },
+        {
+            "fn": "delete_url_blacklist",
+            "args": "id_input uuid",
+            "definer": true,
+            "uses_auth": false,
+            "anon_can_run": false,
+            "checks_admin": true
+        },
+        {
+            "fn": "enforce_partner_update_security",
+            "args": "",
+            "definer": true,
+            "uses_auth": false,
+            "anon_can_run": true,
+            "checks_admin": true
+        },
+        {
+            "fn": "generate_presentation_token",
+            "args": "target_coupon_id uuid",
+            "definer": true,
+            "uses_auth": false,
+            "anon_can_run": true,
+            "checks_admin": false
+        },
+        {
+            "fn": "get_admin_pipeline_metrics",
+            "args": "",
+            "definer": true,
+            "uses_auth": false,
+            "anon_can_run": true,
+            "checks_admin": false
+        },
+        {
+            "fn": "get_all_scrapes_admin",
+            "args": "",
+            "definer": true,
+            "uses_auth": false,
+            "anon_can_run": true,
+            "checks_admin": false
+        },
+        {
+            "fn": "get_all_subscribers_admin",
+            "args": "",
+            "definer": true,
+            "uses_auth": false,
+            "anon_can_run": true,
+            "checks_admin": false
+        },
+        {
+            "fn": "get_all_vendor_events_admin",
+            "args": "",
+            "definer": true,
+            "uses_auth": false,
+            "anon_can_run": true,
+            "checks_admin": false
+        },
+        {
+            "fn": "get_claim_status",
+            "args": "lookup_email text",
+            "definer": true,
+            "uses_auth": false,
+            "anon_can_run": true,
+            "checks_admin": false
+        },
+        {
+            "fn": "get_my_scrapes",
+            "args": "email_input text",
+            "definer": true,
+            "uses_auth": false,
+            "anon_can_run": true,
+            "checks_admin": false
+        },
+        {
+            "fn": "get_my_submissions",
+            "args": "email_input text",
+            "definer": true,
+            "uses_auth": false,
+            "anon_can_run": true,
+            "checks_admin": false
+        },
+        {
+            "fn": "get_partner_status",
+            "args": "lookup_email text",
+            "definer": true,
+            "uses_auth": false,
+            "anon_can_run": true,
+            "checks_admin": false
+        },
+        {
+            "fn": "increment_listing_impression",
+            "args": "target_table text, target_id uuid",
+            "definer": true,
+            "uses_auth": false,
+            "anon_can_run": true,
+            "checks_admin": false
+        },
+        {
+            "fn": "is_admin",
+            "args": "",
+            "definer": true,
+            "uses_auth": true,
+            "anon_can_run": true,
+            "checks_admin": false
+        },
+        {
+            "fn": "is_staff",
+            "args": "",
+            "definer": true,
+            "uses_auth": true,
+            "anon_can_run": true,
+            "checks_admin": false
+        },
+        {
+            "fn": "redeem_coupon_code",
+            "args": "code_input text, merchant_email text",
+            "definer": true,
+            "uses_auth": false,
+            "anon_can_run": true,
+            "checks_admin": false
+        },
+        {
+            "fn": "register_newsletter_subscriber",
+            "args": "email_input text, first_name_input text, area_input text, audience_input text",
+            "definer": true,
+            "uses_auth": false,
+            "anon_can_run": true,
+            "checks_admin": false
+        },
+        {
+            "fn": "save_newsletter_edition",
+            "args": "edition_input text, subject_input text, html_input text",
+            "definer": true,
+            "uses_auth": false,
+            "anon_can_run": true,
+            "checks_admin": false
+        },
+        {
+            "fn": "save_newsletter_setting",
+            "args": "key_input text, value_input jsonb",
+            "definer": true,
+            "uses_auth": false,
+            "anon_can_run": true,
+            "checks_admin": false
+        },
+        {
+            "fn": "unsubscribe_reader",
+            "args": "token_input text, email_input text",
+            "definer": true,
+            "uses_auth": false,
+            "anon_can_run": true,
+            "checks_admin": false
+        },
+        {
+            "fn": "update_my_scrape",
+            "args": "id_input uuid, email_input text, updates jsonb",
+            "definer": true,
+            "uses_auth": false,
+            "anon_can_run": true,
+            "checks_admin": false
+        },
+        {
+            "fn": "update_my_submission",
+            "args": "id_input uuid, email_input text, updates jsonb",
+            "definer": true,
+            "uses_auth": false,
+            "anon_can_run": true,
+            "checks_admin": false
+        },
+        {
+            "fn": "upsert_url_blacklist",
+            "args": "target_url_input text, match_type_input text, source_label_input text, reason_input text",
+            "definer": true,
+            "uses_auth": false,
+            "anon_can_run": false,
+            "checks_admin": true
+        },
+        {
+            "fn": "verify_presentation_code",
+            "args": "input_code text, partner_email text",
+            "definer": true,
+            "uses_auth": false,
+            "anon_can_run": true,
+            "checks_admin": false
+        }
+    ]
+}

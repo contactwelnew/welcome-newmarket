@@ -1,0 +1,50 @@
+name: Weekly Business Dining / Events / Sales Sync
+
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: 'Max businesses to crawl (0 = all)'
+        required: false
+        default: '0'
+        type: string
+      force:
+        description: 'Force re-classify even if page hash is unchanged'
+        required: false
+        default: false
+        type: boolean
+  schedule:
+    # Mondays & Thursdays at 08:20 UTC (3:20 AM EST / 4:20 AM EDT Toronto — between 2 AM and 5 AM EST)
+    - cron: '20 8 * * 1,4'
+
+concurrency:
+  group: weekly-business-sync
+  cancel-in-progress: false
+
+jobs:
+  sync-businesses:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v5
+
+      - name: Initialize Python 3.12
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install Dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run Weekly Business Sync
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          SYNC_LIMIT: ${{ inputs.limit || '0' }}
+          SYNC_FORCE: ${{ inputs.force || 'false' }}
+        run: python scripts/weekly_business_sync.py

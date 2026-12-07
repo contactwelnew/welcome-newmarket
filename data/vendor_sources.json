@@ -1,0 +1,44 @@
+{
+  "directory_seeds": [
+    {
+      "name": "Georgina Chamber of Commerce Business Directory",
+      "url": "https://www.georginachamber.com/list"
+    },
+    {
+      "name": "Explore Georgina • Festivals, Markets & Agri-Tourism",
+      "url": "https://www.exploregeorgina.ca/things-to-do/festivals-and-events"
+    }
+  ],
+  "vendors": [
+    {
+      "business_name": "Lake Simcoe Region Conservation Authority",
+      "scrape_url": "https://lsrca.on.ca/index.php/events/",
+      "default_location": "Lake Simcoe Watershed / Georgina",
+      "enabled": true
+    },
+    {
+      "business_name": "Georgina Farmers' Market",
+      "scrape_url": "https://www.georginafarmersmarket.ca/",
+      "default_location": "The Link • 20849 Dalton Rd, Sutton",
+      "enabled": true
+    },
+    {
+      "business_name": "Sutton Agricultural Society & Fair",
+      "scrape_url": "https://suttonfair.com/",
+      "default_location": "Sutton Fairgrounds • 3 Fairpark Lane, Sutton",
+      "enabled": true
+    },
+    {
+      "business_name": "Sutton Legion Branch 356",
+      "scrape_url": "https://suttonlegion.org/events/",
+      "default_location": "21 Cassells St, Sutton West, ON L0E 1R0",
+      "enabled": true
+    },
+    {
+      "business_name": "Routes Connecting Communities (Georgina)",
+      "scrape_url": "https://routescc.org/",
+      "default_location": "The Link • 20849 Dalton Rd, Sutton",
+      "enabled": true
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snap &amp; Read Moved Inside Unified Forms — Your Community</title>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <script>
+        (function () {
+            try {
+                var sp = new URLSearchParams(window.location.search);
+                var mode = (sp.get("mode") || "").toLowerCase();
+                if (mode === "create_business" || mode === "business" || mode === "menu" || mode === "business_info") {
+                    window.location.replace("/staff/businesses.html?openUnified=business");
+                    return;
+                }
+                var goal = (mode === "dining" || mode === "sale") ? mode : "event";
+                window.location.replace("/staff/admin-approvals.html?view=events&openUnified=" + encodeURIComponent(goal));
+            } catch (_) {
+                window.location.replace("/staff/admin-approvals.html?view=events&openUnified=event");
+            }
+        })();
+    </script>
+</head>
+<body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; display: flex; align-items: center; justify-content: center; min-height: 100vh; margin: 0; background: #f8fafc; color: #334155;">
+    <div style="text-align: center; padding: 24px;">
+        <h2 style="color: #00008b; margin-bottom: 8px;">Snap &amp; Read Is Now Built Into Every Form</h2>
+        <p style="color: #475569; font-size: 16px;">Redirecting you to the unified form... <a href="/staff/admin-approvals.html?view=events&openUnified=event" style="color: #00008b; font-weight: bold;">Continue &rarr;</a></p>
+    </div>
+</body>
+</html>

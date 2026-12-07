@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+    <title>Welcome Newmarket | Local Business Directory & Community Hub</title>
+    <link rel="icon" type="image/png" href="https://welcomenewmarket.ca/favicon-500x500.png" />
+    
+    <!-- Open Graph & Social Media Metadata -->
+    <meta property="og:site_name" content="Welcome Newmarket" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Welcome Newmarket | Local Business Directory & Community Hub" />
+    <meta property="og:description" content="Discover verified local businesses, services, and community resources across Newmarket, Ontario." />
+    <meta property="og:image" content="https://welcomenewmarket.ca/og-welnew.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:url" content="https://welcomenewmarket.ca/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Welcome Newmarket | Local Business Directory & Community Hub" />
+    <meta name="twitter:description" content="Discover verified local businesses, services, and community resources across Newmarket, Ontario." />
+    <meta name="twitter:image" content="https://welcomenewmarket.ca/og-welnew.jpg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "name": "Welcome Newmarket",
+            "url": "https://welcomenewmarket.ca",
+            "logo": "https://welcomenewmarket.ca/welnew-logo350.svg",
+            "email": "contact@welcomenewmarket.ca",
+            "areaServed": {
+              "@type": "AdministrativeArea",
+              "name": "Newmarket, Ontario"
+            }
+          },
+          {
+            "@type": "WebSite",
+            "name": "Welcome Newmarket",
+            "url": "https://welcomenewmarket.ca",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": "https://welcomenewmarket.ca/discovery?q={search_term_string}",
+              "query-input": "required name=search_term_string"
+            }
+          }
+        ]
+      }
+    </script>
+    
+    <!-- Non-Standard Distinctive Typography: Satoshi & Cabinet Grotesk (Fontshare) + Fraunces (Google Fonts) -->
+    <link rel="preconnect" href="https://api.fontshare.com">
+    <link href="https://api.fontshare.com/v2/css?f[]=satoshi@900,700,500,400&f[]=cabinet-grotesk@800,700,500&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..900&family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- ========================================================================= -->
+    <!-- TODO(TEMPLATE): Replace GTM-XXXXXXX and YOUR_CLARITY_ID with your own analytics IDs -->
+  <!-- Google Tag Manager (GTM-XXXXXXX)                                          -->
+    <!-- ========================================================================= -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-XXXXXXX');</script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'GTM-XXXXXXX');
+    </script>
+
+    <!-- ========================================================================= -->
+    <!-- Microsoft Clarity Analytics (YOUR_CLARITY_ID)                                   -->
+    <!-- ========================================================================= -->
+    <script type="text/javascript">
+      (function(c,l,a,r,i,t,y){
+          c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+          t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+          y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+      })(window, document, "clarity", "script", "YOUR_CLARITY_ID");
+    </script>
+
+  </head>
+  <body class="bg-slate-50 text-slate-900 antialiased">
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-XXXXXXX"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
